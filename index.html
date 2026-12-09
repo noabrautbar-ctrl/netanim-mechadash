@@ -169,6 +169,11 @@ h2.oh{font:inherit;letter-spacing:0;margin:0;line-height:1.65}
 #thumb{width:220px;height:auto;border-radius:14px;box-shadow:0 14px 34px rgba(4,46,95,.22);transform:rotate(-4deg)}
 #genBody:not([hidden]){margin-top:40px;padding-top:36px;border-top:1px solid var(--line)}
 @media(max-width:600px){.teaser{grid-template-columns:minmax(0,1fr)}#thumb{width:160px;justify-self:center}}
+.track .fit{font-size:15px;border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
+.track .fit b{color:inherit;font-weight:800;margin-inline-end:6px}
+.track[aria-pressed=true] .fit{border-top-color:rgba(255,255,255,.25)}
+.track[aria-pressed=true] .fit b{color:var(--cyan)}
+.track .td{padding-inline-end:0}
 footer .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between}
 footer img{width:220px;height:auto;display:block}
 .closing{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;margin-bottom:48px}
@@ -268,20 +273,22 @@ footer img{width:220px;height:auto;display:block}
 <section class="band" id="flow">
   <div class="wrap">
     <h2>מהלך המפגש</h2>
-    <div class="tracks" role="group" aria-label="בחירת מסלול">
+    <div class="tracks" role="group" aria-label="בחירת סוג השיחה">
       <button type="button" class="track" data-t="a" aria-pressed="false">
         <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M0 48 V0 A48 48 0 0 1 48 48Z" fill="#16c3ea"/></svg>
-        <span class="tn">מסלול א'</span>
-        <span class="tt">שיחה מובנית, עם התייחסות לתנועה</span>
-        <span class="td">סבב "מה שלומי" שכולל גם את התנועה, המשחק "מי אני בשיח?", ושיחת עומק סביב סוגיה אקטואלית אחת בשיטת "קפה שיחה".</span>
-        <span class="go">בוחרים במסלול א'</span>
+        <span class="tn">שיחה לעומק</span>
+        <span class="tt">סוגיה אחת, שיחה מובנית, וגם מקום לתנועה</span>
+        <span class="td">ערב שבו צוללים יחד לסוגיה אקטואלית אחת. השיחה מודרכת שלב אחר שלב בשיטת "קפה שיחה", עם שאלות בשלוש דרגות עומק, ויש בה גם מקום לשאול איפה אנחנו עומדים בתנועה.</span>
+        <span class="fit"><b>מתי זה מתאים?</b>הקבוצה מכירה, ויש נושא שבוער לכולם.</span>
+        <span class="go">בוחרים בשיחה לעומק</span>
       </button>
       <button type="button" class="track b" data-t="b" aria-pressed="false">
         <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M48 48 V0 A48 48 0 0 0 0 48Z" fill="#f04e2d"/></svg>
-        <span class="tn">מסלול ב'</span>
-        <span class="tt">שיחה פתוחה ואישית, בלי התייחסות לתנועה</span>
-        <span class="td">כרטיסיית הסוללה, הקדמה שעוסקת בהקשבה, ומשחק קלפים שמזמין שיחה רחבה שלא מתמקדת בנושא אחד.</span>
-        <span class="go">בוחרים במסלול ב'</span>
+        <span class="tn">שיחה מהלב</span>
+        <span class="tt">שיחה פתוחה ואישית, בלי נושא אחד</span>
+        <span class="td">ערב שבו בעיקר נפגשים ומתחברים. כרטיסיית הסוללה וקלפים עם שאלות אישיות מזמינים כל אחד ואחת לשתף, בלי להתמקד בסוגיה אחת ובלי התייחסות לתנועה.</span>
+        <span class="fit"><b>מתי זה מתאים?</b>הקבוצה חדשה או מגוונת, ורוצים ערב חם ופתוח.</span>
+        <span class="go">בוחרים בשיחה מהלב</span>
       </button>
     </div>
     <div id="path" aria-live="polite"></div>
