@@ -244,7 +244,6 @@ footer img{width:220px;height:auto;display:block}
           <div class="seg"><label><input type="radio" name="th" value="b" checked>כחול</label><label><input type="radio" name="th" value="w">לבן</label></div>
         </div>
         <label class="f span"><span>כמה מילים מכם <small>(לא חובה)</small></span><textarea id="note" maxlength="140" rows="2"></textarea></label>
-        <p class="hint span">הפרטים בטופס הם דוגמה. החליפו אותם בפרטי המפגש שלכם.</p>
       </form>
     </div>
     <div class="preview">
@@ -363,10 +362,7 @@ function parseD(v){if(!v)return null;const [y,m,dd]=v.split('-').map(Number);ret
 const pad=n=>String(n).padStart(2,'0');
 
 /* defaults (sample) */
-const today=new Date();const smp=new Date(today.getFullYear(),today.getMonth(),today.getDate()+2,12);
-$('comm').value='קהילת מודיעין';$('gdate').value=`${smp.getFullYear()}-${pad(smp.getMonth()+1)}-${pad(smp.getDate())}`;
-$('t1').value='20:00';$('t2').value='21:30';$('place').value='רחוב הדקל 12, מודיעין';$('rsvp').value='050-1234567';$('note').value='ערב של שיחה טובה, סופגניות ואור. מביאים חבר או חברה.';
-try{const sv=JSON.parse(localStorage.getItem('q4inv')||'null');if(sv)for(const k in sv){const el=$(k);if(el&&typeof sv[k]==='string')el.value=sv[k]}}catch(e){}
+try{localStorage.removeItem('q4inv');const sv=JSON.parse(localStorage.getItem('q4inv2')||'null');if(sv)for(const k in sv){const el=$(k);if(el&&typeof sv[k]==='string')el.value=sv[k]}}catch(e){}
 
 let d0='g';
 const HMAP=new Map();const HMONTHS=[];
@@ -439,7 +435,7 @@ function render(){
   $('gHint').textContent=d.l2?(d0==='h'?`בלוח הלועזי: ${d.l2}`:`בלוח העברי: ${d.l2}`):'';
   // whatsapp
   const msg=waText(d);$('wa').href='https://wa.me/?text='+encodeURIComponent(msg);
-  try{const s={};['comm','gdate','hdate','t1','t2','place','rsvp','note'].forEach(k=>s[k]=$(k).value);localStorage.setItem('q4inv',JSON.stringify(s))}catch(e){}
+  try{const s={};['comm','gdate','t1','t2','place','rsvp','note'].forEach(k=>s[k]=$(k).value);localStorage.setItem('q4inv2',JSON.stringify(s))}catch(e){}
 }
 function waText(d){
   const L=['*נטענים מחדש* | מפגש קהילות נפגשות סביב חנוכה'];
