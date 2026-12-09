@@ -219,7 +219,7 @@ footer img{width:220px;height:auto;display:block}
     <div class="tx">
       <h2>הזמנה למפגש</h2>
       <p class="tsub">מכינים הזמנה מעוצבת בדקה, מורידים ושולחים לקהילה.</p>
-      <button type="button" class="btn big" id="opn" aria-expanded="false" aria-controls="genBody">לפתיחת ההזמנה</button>
+      <button type="button" class="btn big" id="opn" aria-expanded="false" aria-controls="genBody">ליצירת הזמנה משלכם</button>
     </div>
     <img id="thumb" alt="דוגמה להזמנה" aria-hidden="true">
   </div>
@@ -455,7 +455,7 @@ let tm;const later=()=>{clearTimeout(tm);tm=setTimeout(render,120)};
 $('f').addEventListener('input',later);$('f').addEventListener('change',later);
 $('f').addEventListener('submit',e=>e.preventDefault());
 document.querySelectorAll('input[name=dm]').forEach(r=>r.addEventListener('change',()=>{const h=document.querySelector('input[name=dm]:checked').value==='h';$('hWrap').hidden=!h;$('gWrap').hidden=h;syncH(h)}));
-const openGen=on=>{$('genBody').hidden=!on;$('opn').setAttribute('aria-expanded',String(on));$('opn').textContent=on?'סגירת ההזמנה':'לפתיחת ההזמנה';if(on){render();$('genBody').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}};
+const openGen=on=>{$('genBody').hidden=!on;$('opn').setAttribute('aria-expanded',String(on));$('opn').textContent=on?'סגירת ההזמנה':'ליצירת הזמנה משלכם';if(on){render();$('genBody').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}};
 $('opn').addEventListener('click',()=>openGen($('genBody').hidden));
 document.querySelectorAll('a[href="#invite"]').forEach(l=>l.addEventListener('click',()=>openGen(true)));
 if(location.hash==='#invite')openGen(true);
