@@ -181,6 +181,9 @@ h2.oh{font:inherit;letter-spacing:0;margin:0;line-height:1.65}
 .xbtn{position:absolute;top:clamp(20px,3vw,40px);left:max(5vw,16px);min-height:44px;padding:6px 18px;font-size:15px;z-index:1}
 .panel h2{padding-inline-end:120px}
 @media(max-width:700px){.tgrid{grid-template-columns:minmax(0,1fr)}.tile{min-height:0;padding-inline-end:28px;padding-bottom:28px}.tile .ti{width:64px;height:64px;left:18px;bottom:18px}}
+.story{font-size:18px;max-width:64ch}
+.story .tag{font-size:clamp(22px,2.4vw,28px);font-weight:800;color:var(--blue);margin-bottom:14px}
+#more:not([hidden]){animation:rise .4s ease both}
 footer .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between}
 footer img{width:220px;height:auto;display:block}
 .closing{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;margin-bottom:48px}
@@ -201,12 +204,20 @@ footer img{width:220px;height:auto;display:block}
   <svg class="qp" viewBox="0 0 150 110" aria-hidden="true"><path d="M0 90 V20 A70 70 0 0 1 70 90Z" fill="#16c3ea"/><path d="M76 90 A62 62 0 0 1 138 28 V90Z" fill="#f04e2d"/><rect x="0" y="96" width="150" height="14" fill="#8dc63f"/></svg>
 </header>
 
-<section class="band tiles"><div class="wrap"><div class="tgrid"><button type="button" class="tile lt" data-open="intro" aria-expanded="false" aria-controls="intro"><svg class="ti" viewBox="0 0 96 96" aria-hidden="true"><path d="M8 80 A40 40 0 0 1 48 40 V80Z" fill="#16c3ea"/><path d="M48 40 A40 40 0 0 1 88 80 H48Z" fill="#f04e2d"/><rect x="0" y="84" width="96" height="10" fill="#8dc63f"/></svg><span class="tn">על המהלך</span><span class="tt">למה נפגשים דווקא עכשיו</span><span class="chips"><span>הקדמה</span><span>על המהלך כולו</span></span><span class="go">לפתיחה</span></button><button type="button" class="tile dk" data-open="invite" aria-expanded="false" aria-controls="invite"><svg class="ti" viewBox="0 0 96 96" aria-hidden="true"><path d="M50 44 V4 A40 40 0 0 1 90 44Z" fill="#16c3ea"/><path d="M46 48 V88 A40 40 0 0 1 6 48Z" fill="#f04e2d"/><rect x="50" y="78" width="46" height="10" fill="#8dc63f"/></svg><span class="tn">הזמנה למפגש</span><span class="tt">מכינים הזמנה מעוצבת בדקה</span><span class="chips"><span>תאריך עברי או לועזי</span><span>הורדה</span><span>ווצאפ</span></span><span class="go">לפתיחה</span></button><button type="button" class="tile dk" data-open="before" aria-expanded="false" aria-controls="before"><svg class="ti" viewBox="0 0 96 96" aria-hidden="true"><path d="M44 18 A30 30 0 0 0 44 78Z" fill="#16c3ea"/><path d="M52 18 A30 30 0 0 1 52 78Z" fill="#f04e2d"/><rect x="0" y="84" width="96" height="10" fill="#8dc63f"/></svg><span class="tn">רגע לפני</span><span class="tt">כך כולם ירגישו בבית</span><span class="chips"><span>ניהול זמנים</span><span>סידור המרחב</span><span>היכרות עם הקהל</span><span>אירוח וכיבוד</span></span><span class="go">לפתיחה</span></button><button type="button" class="tile lt" data-open="flow" aria-expanded="false" aria-controls="flow"><svg class="ti" viewBox="0 0 96 96" aria-hidden="true"><path d="M16 6 H80 A32 32 0 0 1 16 6Z" fill="#16c3ea"/><path d="M16 84 A32 32 0 0 1 80 84Z" fill="#f04e2d"/><rect x="0" y="86" width="96" height="10" fill="#8dc63f"/></svg><span class="tn">מהלך המפגש</span><span class="tt">ערב אחד, שני מסלולים לבחירה</span><span class="chips"><span>מסלול א'</span><span>מסלול ב'</span><span>7 שלבים</span></span><span class="go">לפתיחה</span></button></div></div></section>
+<section class="band tiles"><div class="wrap"><div class="tgrid"><button type="button" class="tile lt" data-open="intro" aria-expanded="false" aria-controls="intro"><svg class="ti" viewBox="0 0 96 96" aria-hidden="true"><path d="M8 80 A40 40 0 0 1 48 40 V80Z" fill="#16c3ea"/><path d="M48 40 A40 40 0 0 1 88 80 H48Z" fill="#f04e2d"/><rect x="0" y="84" width="96" height="10" fill="#8dc63f"/></svg><span class="tn">על המהלך</span><span class="tt">נפגשים. מתחברים. ממלאים מצברים.</span><span class="chips"><span>דצמבר–ינואר</span><span>מפגשים ופעילויות</span></span><span class="go">לפתיחה</span></button><button type="button" class="tile dk" data-open="invite" aria-expanded="false" aria-controls="invite"><svg class="ti" viewBox="0 0 96 96" aria-hidden="true"><path d="M50 44 V4 A40 40 0 0 1 90 44Z" fill="#16c3ea"/><path d="M46 48 V88 A40 40 0 0 1 6 48Z" fill="#f04e2d"/><rect x="50" y="78" width="46" height="10" fill="#8dc63f"/></svg><span class="tn">הזמנה למפגש</span><span class="tt">מכינים הזמנה מעוצבת בדקה</span><span class="chips"><span>תאריך עברי או לועזי</span><span>הורדה</span><span>ווצאפ</span></span><span class="go">לפתיחה</span></button><button type="button" class="tile dk" data-open="before" aria-expanded="false" aria-controls="before"><svg class="ti" viewBox="0 0 96 96" aria-hidden="true"><path d="M44 18 A30 30 0 0 0 44 78Z" fill="#16c3ea"/><path d="M52 18 A30 30 0 0 1 52 78Z" fill="#f04e2d"/><rect x="0" y="84" width="96" height="10" fill="#8dc63f"/></svg><span class="tn">רגע לפני</span><span class="tt">כך כולם ירגישו בבית</span><span class="chips"><span>ניהול זמנים</span><span>סידור המרחב</span><span>היכרות עם הקהל</span><span>אירוח וכיבוד</span></span><span class="go">לפתיחה</span></button><button type="button" class="tile lt" data-open="flow" aria-expanded="false" aria-controls="flow"><svg class="ti" viewBox="0 0 96 96" aria-hidden="true"><path d="M16 6 H80 A32 32 0 0 1 16 6Z" fill="#16c3ea"/><path d="M16 84 A32 32 0 0 1 80 84Z" fill="#f04e2d"/><rect x="0" y="86" width="96" height="10" fill="#8dc63f"/></svg><span class="tn">מהלך המפגש</span><span class="tt">ערב אחד, שני מסלולים לבחירה</span><span class="chips"><span>מסלול א'</span><span>מסלול ב'</span><span>7 שלבים</span></span><span class="go">לפתיחה</span></button></div></div></section>
 
 <section class="band intro panel" id="intro" hidden><button type="button" class="btn ghost xbtn" data-close>סגירה</button>
   <div class="wrap">
     <h2>על המהלך</h2>
-    <div class="ph"><h3>הקדמה</h3><p>(כמה מילים על המהלך כולו מרעות ומאיה)</p></div>
+    <div class="story">
+      <p class="tag">נפגשים. מתחברים. ממלאים מצברים.</p>
+      <p>אחרי תקופה ארוכה של מתחים, מחלוקות וחוסר ודאות, נדמה שהסוללה של כולנו הולכת ומתרוקנת. אנחנו עייפים מהחדשות, מהוויכוחים, מהקיטוב ומהתחושה שקשה לשנות את המציאות. לפעמים נדמה שכבר לא נשאר לנו כוח להאמין שאפשר אחרת.</p>
+      <div id="more" hidden>
+        <p>אבל דווקא עכשיו, כשהאנרגיה הולכת ואוזלת, אנחנו רוצים להזכיר שיש לנו דרך להיטען מחדש. שהכוח שלנו נמצא באנשים שסביבנו, במפגשים, בחיבורים חדשים, בעשייה משותפת וביכולת שלנו לתת ולקבל תקווה זה מזה.</p>
+        <p>במהלך החודשים דצמבר–ינואר נצא למהלך "נטענים מחדש": מפגשים ופעילויות שיזמינו אותנו לצאת מהשגרה, לפגוש אנשים, להתחבר מחדש ולמלא מצברים.</p>
+      </div>
+      <button type="button" class="btn ghost" id="moreBtn" aria-expanded="false" aria-controls="more">להמשך קריאה</button>
+    </div>
   </div>
 </section>
 
@@ -451,6 +462,7 @@ document.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',()=>ope
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>openP(b.closest('section').id,false)));
 document.querySelectorAll('a[href^="#"]').forEach(l=>{const id=l.getAttribute('href').slice(1);if(PANELS.includes(id))l.addEventListener('click',e=>{e.preventDefault();openP(id,true,true)})});
 if(PANELS.includes(location.hash.slice(1)))openP(location.hash.slice(1),true,true);
+$('moreBtn').addEventListener('click',()=>{const o=$('more').hidden;$('more').hidden=!o;$('moreBtn').setAttribute('aria-expanded',String(o));$('moreBtn').textContent=o?'הצגת פחות':'להמשך קריאה'});
 const st=$('st');
 let dlns=null;
 $('dl').addEventListener('click',async()=>{
