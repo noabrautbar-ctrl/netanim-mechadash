@@ -129,7 +129,8 @@ input[type=date],input[type=time]{direction:ltr;text-align:right}
 .tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
 .track{position:relative;display:grid;gap:8px;text-align:right;font:inherit;color:var(--blue);background:#fff;border:2px solid var(--line);border-radius:20px;padding:26px 26px 22px;cursor:pointer;overflow:hidden;transition:border-color .2s,transform .2s}
 .track svg{position:absolute;left:0;bottom:0;width:64px;height:64px}
-.track.b svg{left:auto;right:auto;left:0}
+.track.b svg{left:auto;right:0}
+.track.b .go{justify-self:end}
 .track:hover{border-color:var(--cyan);transform:translateY(-2px)}
 .track[aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:#fff}
 .track .tn{font-size:34px;font-weight:900;line-height:1}
