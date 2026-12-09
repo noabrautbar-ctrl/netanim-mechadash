@@ -185,8 +185,8 @@ footer img{width:220px;height:auto;display:block}
           <div class="seg"><label><input type="radio" name="dm" value="g" checked>תאריך לועזי</label><label><input type="radio" name="dm" value="h">תאריך עברי</label></div>
         </div>
         <label class="f" id="gWrap">בחירת תאריך<input type="date" id="gdate"></label>
+        <div class="row" id="hWrap" hidden><label class="f">יום<select id="hd"></select></label><label class="f">חודש<select id="hm"></select></label></div>
         <p class="hint" id="gHint"></p>
-        <label class="f" id="hWrap" hidden>תאריך עברי<input id="hdate" maxlength="50" placeholder="למשל: כ״ח בכסלו, נר רביעי של חנוכה"></label>
         <div class="row">
           <label class="f">משעה<input type="time" id="t1"></label>
           <label class="f"><span>עד שעה <small>(לא חובה)</small></span><input type="time" id="t2"></label>
@@ -319,11 +319,20 @@ $('comm').value='קהילת מודיעין';$('gdate').value=`${smp.getFullYear(
 $('t1').value='20:00';$('t2').value='21:30';$('place').value='רחוב הדקל 12, מודיעין';$('rsvp').value='050-1234567';$('note').value='ערב של שיחה טובה, סופגניות ואור. מביאים חבר או חברה.';
 try{const sv=JSON.parse(localStorage.getItem('q4inv')||'null');if(sv)for(const k in sv){const el=$(k);if(el&&typeof sv[k]==='string')el.value=sv[k]}}catch(e){}
 
+let d0='g';
+const HMAP=new Map();const HMONTHS=[];
+{const t0=new Date();t0.setHours(12,0,0,0);for(let i=0;i<420;i++){const d=new Date(t0);d.setDate(t0.getDate()+i);const p=hParts(d);if(!p||!p.day)continue;const mk=p.month+' '+p.year;if(!HMONTHS.includes(mk))HMONTHS.push(mk);HMAP.set(mk+'|'+p.day,d)}}
+function fillDays(keep){const mk=$('hm').value;const days=[];for(let n=1;n<=30;n++)if(HMAP.has(mk+'|'+n))days.push(n);$('hd').innerHTML=days.map(n=>`<option value="${n}">${gem(n)}</option>`).join('');if(keep&&days.includes(+keep))$('hd').value=keep}
+$('hm').innerHTML=HMONTHS.map(m=>{const [mn,yr]=m.split(' ');return `<option value="${m}">${mn.replace(/^ב/,'')} ${gem(+yr)}</option>`}).join('');
+fillDays();
+$('hm').addEventListener('change',()=>fillDays($('hd').value));
+function syncH(h){const g=parseD($('gdate').value);if(h&&g){const p=hParts(g);if(p){const mk=p.month+' '+p.year;if(HMONTHS.includes(mk)){$('hm').value=mk;fillDays(String(p.day))}}}
+ if(!h){const d=HMAP.get($('hm').value+'|'+$('hd').value);if(d)$('gdate').value=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`}render()}
 function data(){
-  const dm=document.querySelector('input[name=dm]:checked').value;
+  const dm=document.querySelector('input[name=dm]:checked').value;d0=dm;
   let l1='',l2='',cn=0;
   if(dm==='g'){const d=parseD($('gdate').value);if(d){l1=`יום ${WD[d.getDay()]}, ${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()}`;l2=hebDate(d);cn=candle(d);if(cn)l2+=` · נר ${ORD[cn-1]} של חנוכה`}}
-  else{l1=$('hdate').value.trim()}
+  else{const d=HMAP.get($('hm').value+'|'+$('hd').value);if(d){l1=`יום ${WD[d.getDay()]}, ${hebDate(d)}`;l2=`${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()}`;cn=candle(d);if(cn)l2+=` · נר ${ORD[cn-1]} של חנוכה`}}
   const t1=$('t1').value,t2=$('t2').value;
   return{comm:$('comm').value.trim(),l1,l2,cn,timeTxt:t1?(t2?`${t1}–${t2}`:t1):'',place:$('place').value.trim(),rsvp:$('rsvp').value.trim(),note:$('note').value.trim(),th:document.querySelector('input[name=th]:checked').value};
 }
@@ -378,7 +387,7 @@ function render(){
   // logo bottom-left
   const lg=dark?logoW:logoB;if(lg.complete&&lg.naturalWidth){const lw=300,lh=lw*lg.naturalHeight/lg.naturalWidth;x.drawImage(lg,80,1350-80-lh,lw,lh)}
   $('out').src=cv.toDataURL('image/png');
-  $('gHint').textContent=d.l2?`בלוח העברי: ${d.l2}`:'';
+  $('gHint').textContent=d.l2?(d0==='h'?`בלוח הלועזי: ${d.l2}`:`בלוח העברי: ${d.l2}`):'';
   // whatsapp
   const msg=waText(d);$('wa').href='https://wa.me/?text='+encodeURIComponent(msg);
   try{const s={};['comm','gdate','hdate','t1','t2','place','rsvp','note'].forEach(k=>s[k]=$(k).value);localStorage.setItem('q4inv',JSON.stringify(s))}catch(e){}
@@ -396,7 +405,7 @@ function waText(d){
 let tm;const later=()=>{clearTimeout(tm);tm=setTimeout(render,120)};
 $('f').addEventListener('input',later);$('f').addEventListener('change',later);
 $('f').addEventListener('submit',e=>e.preventDefault());
-document.querySelectorAll('input[name=dm]').forEach(r=>r.addEventListener('change',()=>{const h=document.querySelector('input[name=dm]:checked').value==='h';$('hWrap').hidden=!h;$('gWrap').hidden=h;$('gHint').hidden=h}));
+document.querySelectorAll('input[name=dm]').forEach(r=>r.addEventListener('change',()=>{const h=document.querySelector('input[name=dm]:checked').value==='h';$('hWrap').hidden=!h;$('gWrap').hidden=h;syncH(h)}));
 const st=$('st');
 let dlns=null;
 $('dl').addEventListener('click',async()=>{
