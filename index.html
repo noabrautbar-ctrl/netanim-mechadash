@@ -407,8 +407,8 @@ function drawHanu(ox,oy,s,lit,fg){
   x.restore();
 }
 function emptyBox(R,y,w,dark){x.save();x.setLineDash([12,10]);x.lineWidth=3;x.strokeStyle=dark?'rgba(255,255,255,.55)':'rgba(4,46,95,.4)';x.fillStyle=dark?'rgba(255,255,255,.06)':'rgba(22,195,234,.06)';x.beginPath();x.roundRect(R-w,y-48,w,64,14);x.fill();x.stroke();x.restore()}
-function render(){
-  const d=data();const dark=d.th==='b';const bg=dark?C.blue:C.white,fg=dark?C.white:C.blue,sub=dark?'#b9d3ea':C.grey;
+function render(sample){
+  const d=sample||data();const dark=d.th==='b';const bg=dark?C.blue:C.white,fg=dark?C.white:C.blue,sub=dark?'#b9d3ea':C.grey;
   x.direction='rtl';x.textAlign='right';x.textBaseline='alphabetic';
   x.fillStyle=bg;x.fillRect(0,0,1080,1350);
   if(!dark){x.strokeStyle='rgba(4,46,95,.14)';x.lineWidth=2;x.strokeRect(1,1,1078,1348)}
@@ -439,7 +439,8 @@ function render(){
   if(d.rsvp){const cw=x.measureText(cta).width;x.save();x.direction='ltr';x.textAlign='right';x.fillText(d.rsvp,R-32-cw,cy+50);x.restore()}
   // logo bottom-left
   const lg=dark?logoW:logoB;if(lg.complete&&lg.naturalWidth){const lw=300,lh=lw*lg.naturalHeight/lg.naturalWidth;x.drawImage(lg,80,1350-80-lh,lw,lh)}
-  $('out').src=cv.toDataURL('image/png');$('thumb').src=$('out').src;
+  if(sample){$('thumb').src=cv.toDataURL('image/png');return}
+  $('out').src=cv.toDataURL('image/png');
   $('gHint').textContent=d.l2?(d0==='h'?`בלוח הלועזי: ${d.l2}`:`בלוח העברי: ${d.l2}`):'';
   // whatsapp
   const msg=waText(d);$('wa').href='https://wa.me/?text='+encodeURIComponent(msg);
@@ -475,7 +476,8 @@ $('dl').addEventListener('click',async()=>{
   catch(e){st.textContent=e&&e.code==='declined'?'ההורדה בוטלה.':'אפשר לשמור את ההזמנה בלחיצה ימנית (או לחיצה ארוכה בטלפון) על התמונה ובחירה ב"שמירת תמונה".'}
 });
 $('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(waText(data()));st.textContent='נוסח ההודעה הועתק.'}catch(e){st.textContent='לא הצלחנו להעתיק. אפשר לפתוח את ווצאפ דרך הכפתור.'}});
-const go=()=>render();
+const SAMPLE={comm:'קהילת מודיעין',l1:'יום חמישי, 10.12.2026',l2:'ל׳ בכסלו התשפ״ז · נר שביעי של חנוכה',cn:7,timeTxt:'20:00–21:30',place:'רחוב הדקל 12, מודיעין',rsvp:'050-1234567',note:'ערב של שיחה טובה, סופגניות ואור. מביאים חבר או חברה.',th:'b'};
+const go=()=>{render(SAMPLE);render()};
 logoB.onload=logoW.onload=go;
 (document.fonts&&document.fonts.load?Promise.all([document.fonts.load('900 60px Heebo'),document.fonts.load('700 30px Heebo'),document.fonts.load('400 30px Heebo'),document.fonts.load('500 30px Heebo')]):Promise.resolve()).then(go,go);
 go();
