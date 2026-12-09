@@ -52,7 +52,11 @@ nav a:hover{color:var(--cyan)}
 .flame{transform-box:fill-box;transform-origin:50% 100%;animation:fl 2.6s ease-in-out infinite}
 @keyframes fl{50%{transform:scaleY(1.08) scaleX(.95)}}
 @media(prefers-reduced-motion:reduce){.flame{animation:none}html{scroll-behavior:auto}}
-.qp{position:absolute;left:0;bottom:0;width:150px;height:auto;pointer-events:none}
+.qp{position:absolute;left:max(5vw,16px);bottom:clamp(20px,3vw,36px);width:170px;height:auto;pointer-events:none}
+.bat .c{animation:charge 4.8s ease-in-out infinite}
+.bat .c2{animation-delay:.5s}.bat .c3{animation-delay:1s}.bat .c4{animation-delay:1.5s}
+@keyframes charge{0%,8%{opacity:.12}30%,82%{opacity:1}100%{opacity:.12}}
+@media(prefers-reduced-motion:reduce){.bat .c{animation:none}}
 /* placeholder */
 .ph{border:2px dashed var(--cyan);border-radius:18px;padding:22px 24px;background:#fff;color:var(--blue)}
 .ph h3{font-size:21px;margin-bottom:6px}
@@ -89,6 +93,7 @@ input[type=date],input[type=time]{direction:ltr;text-align:right}
 .acts .btn{flex:1 1 180px}
 .status{min-height:1.5em;font-size:15px;margin-top:8px}
 /* before */
+.before{padding-bottom:150px}
 .before .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px;margin-top:28px}
 .before .item p{font-size:16px}
 .before .item{border-top:1px solid rgba(255,255,255,.22);padding-top:16px}
@@ -183,7 +188,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-c
 footer img{width:220px;height:auto;display:block}
 .closing{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;margin-bottom:48px}
 @media(max-width:900px){.before .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tracks{grid-template-columns:minmax(0,1fr)}.hero .wrap,.gen .wrap,.intro .wrap{grid-template-columns:minmax(0,1fr)}.preview{position:static}.strip{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:16px}}
-@media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}.row,.cols,.before .grid{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{grid-template-columns:minmax(0,1fr)}nav a{font-size:15px}.qp{width:96px}.hanu{max-width:420px;margin:0 auto}}
+@media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}.row,.cols,.before .grid{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{grid-template-columns:minmax(0,1fr)}nav a{font-size:15px}.qp{width:110px}.hanu{max-width:420px;margin:0 auto}}
 </style>
 </head>
 <body>
@@ -196,7 +201,7 @@ footer img{width:220px;height:auto;display:block}
       <p class="sub">ערכת מפגש למובילות ולמובילי קהילות</p>
     </div>
   </div>
-  <svg class="qp" viewBox="0 0 150 110" aria-hidden="true"><path d="M0 90 V20 A70 70 0 0 1 70 90Z" fill="#16c3ea"/><path d="M76 90 A62 62 0 0 1 138 28 V90Z" fill="#f04e2d"/><rect x="0" y="96" width="150" height="14" fill="#8dc63f"/></svg>
+  <svg class="qp bat" viewBox="0 0 184 92" aria-hidden="true"><rect x="0" y="33" width="12" height="26" rx="4" fill="#fff"/><rect x="16" y="6" width="164" height="80" rx="16" fill="none" stroke="#fff" stroke-width="5"/><rect class="c c1" x="140" y="18" width="28" height="56" rx="7" fill="#8dc63f"/><rect class="c c2" x="104" y="18" width="28" height="56" rx="7" fill="#16c3ea"/><rect class="c c3" x="68" y="18" width="28" height="56" rx="7" fill="#16c3ea"/><rect class="c c4" x="32" y="18" width="28" height="56" rx="7" fill="#f04e2d"/></svg>
 </header>
 
 
@@ -270,7 +275,7 @@ footer img{width:220px;height:auto;display:block}
       <div class="item"><h3>אירוח וכיבוד</h3><p>ודאו שהכיבוד מתאים לכולם מבחינת כשרות, רגישויות למזון ונגישות, כדי שכל משתתף ירגיש שהוא מוזמן.</p></div>
     </div>
   </div>
-  <svg class="qp" viewBox="0 0 150 110" aria-hidden="true"><path d="M0 90 V20 A70 70 0 0 1 70 90Z" fill="#16c3ea"/><path d="M76 90 A62 62 0 0 1 138 28 V90Z" fill="#f04e2d"/><rect x="0" y="96" width="150" height="14" fill="#8dc63f"/></svg>
+  <svg class="qp bat" viewBox="0 0 184 92" aria-hidden="true"><rect x="0" y="33" width="12" height="26" rx="4" fill="#fff"/><rect x="16" y="6" width="164" height="80" rx="16" fill="none" stroke="#fff" stroke-width="5"/><rect class="c c1" x="140" y="18" width="28" height="56" rx="7" fill="#8dc63f"/><rect class="c c2" x="104" y="18" width="28" height="56" rx="7" fill="#16c3ea"/><rect class="c c3" x="68" y="18" width="28" height="56" rx="7" fill="#16c3ea"/><rect class="c c4" x="32" y="18" width="28" height="56" rx="7" fill="#f04e2d"/></svg>
 </section>
 
 <section class="band" id="flow">
