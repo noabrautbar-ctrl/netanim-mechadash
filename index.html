@@ -192,6 +192,40 @@ h2.oh{font:inherit;letter-spacing:0;margin:0;line-height:1.65}
 .before .item h3{margin:0}
 .before .item[open] p{animation:rise .3s ease both;margin-top:6px}
 .before .grid{align-items:start}
+/* plan */
+.steps{list-style:none;margin:28px 0 24px;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.sp{width:100%;font:inherit;background:none;border:0;border-top:5px solid var(--line);color:var(--grey);text-align:right;padding:10px 4px 6px;cursor:pointer;min-height:44px}
+.sp b{display:block;font-size:20px;font-weight:900}
+.sp span{font-size:14px;font-weight:700;line-height:1.2;display:block}
+.sp.ok{border-top-color:var(--green);color:var(--blue)}
+.sp.cur{border-top-color:var(--cyan);color:var(--blue)}
+.sp:focus-visible{outline:3px solid var(--orange)}
+.stg h3{font-size:clamp(28px,3.2vw,38px);font-weight:900;outline:none}
+.stg .sn{display:block;font-size:15px;font-weight:700;color:var(--grey);margin-bottom:4px}
+.tm2{color:var(--grey);margin:6px 0 20px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+.optc{position:relative;display:flex;flex-direction:column;border:2px solid var(--line);border-radius:20px;padding:24px 24px 22px;background:#fff;overflow:hidden;animation:rise .45s ease both}
+.optc.b{animation-delay:.08s}
+.optc svg{position:absolute;left:0;top:0;width:44px;height:44px;transform:scaleY(-1)}
+.optc.b .on{padding-inline-start:0}
+.optc .on{margin:0;font-size:14px;font-weight:700;color:var(--grey)}
+.optc h4{font-size:24px;font-weight:900;margin:2px 0 4px}
+.optc .od{font-weight:700;margin-bottom:12px}
+.optc .ob{flex:1;font-size:16px}
+.optc .ob ul,.optc .ob ol{padding-inline-start:20px;margin:0 0 10px}
+.optc .ob ul li::marker{color:var(--cyan)}
+.optc .why summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.optc .choose{margin-top:14px;align-self:flex-start}
+.optc.sel{border-color:var(--cyan);box-shadow:0 0 0 3px var(--cyan)}
+.one{max-width:760px}
+.one ul{padding-inline-start:20px}
+.sum{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px;max-width:720px}
+.sum li{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:8px 0}
+.sum span{color:var(--grey);font-weight:700}
+.plan{border-top:1px solid var(--line)}
+.plan .pa{max-width:820px;margin:0 auto 24px}
+@media(max-width:700px){.opts{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media print{body *{visibility:hidden}.plan-doc,.plan-doc *{visibility:visible}.plan-doc{position:absolute;inset:0 0 auto 0}.plan .pa{display:none}}
 footer .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between}
 footer img{width:220px;height:auto;display:block}
 .closing{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;margin-bottom:48px}
@@ -289,28 +323,12 @@ footer img{width:220px;height:auto;display:block}
 <section class="band" id="flow">
   <div class="wrap">
     <h2>מהלך המפגש</h2>
-    <div class="tracks" role="group" aria-label="בחירת סוג השיחה">
-      <button type="button" class="track" data-t="a" aria-pressed="false">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M0 48 V0 A48 48 0 0 1 48 48Z" fill="#16c3ea"/></svg>
-        <span class="tn">שיחה לעומק</span>
-        <span class="tt">סוגיה אחת, שיחה מובנית, וגם מקום לתנועה</span>
-        <span class="td">ערב שבו צוללים יחד לסוגיה אקטואלית אחת. השיחה מודרכת שלב אחר שלב בשיטת "קפה שיחה", עם שאלות בשלוש דרגות עומק, ויש בה גם מקום לשאול איפה אנחנו עומדים בתנועה.</span>
-        <span class="fit"><b>מתי זה מתאים?</b>הקבוצה מכירה, ויש נושא שבוער לכולם.</span>
-        <span class="go">בוחרים בשיחה לעומק</span>
-      </button>
-      <button type="button" class="track b" data-t="b" aria-pressed="false">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M48 48 V0 A48 48 0 0 0 0 48Z" fill="#f04e2d"/></svg>
-        <span class="tn">שיחה מהלב</span>
-        <span class="tt">שיחה פתוחה ואישית, בלי נושא אחד</span>
-        <span class="td">ערב שבו בעיקר נפגשים ומתחברים. כרטיסיית הסוללה וקלפים עם שאלות אישיות מזמינים כל אחד ואחת לשתף, בלי להתמקד בסוגיה אחת ובלי התייחסות לתנועה.</span>
-        <span class="fit"><b>מתי זה מתאים?</b>הקבוצה חדשה או מגוונת, ורוצים ערב חם ופתוח.</span>
-        <span class="go">בוחרים בשיחה מהלב</span>
-      </button>
-    </div>
+    <p class="lead" style="margin-top:12px">בכל שלב בוחרים את האפשרות שמתאימה לכם, ובסוף מקבלים מערך מלא להורדה.</p>
     <div id="path" aria-live="polite"></div>
   </div>
 </section>
 
+<section class="band plan" id="plan" hidden></section>
 <footer class="band blue">
   <div class="wrap closing"><h2 style="font-size:clamp(28px,3.4vw,40px)">מוכנים לארח? מתחילים בהזמנה.</h2><a class="btn" href="#invite">להכנת הזמנה למפגש</a></div>
   <div class="wrap"><span></span><a href="https://q4israel.org.il/" target="_blank" rel="noopener" class="logo-link" aria-label="לאתר הרבעון הרביעי (נפתח בחלון חדש)"><img src="data:image/png;base64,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" alt="הרבעון הרביעי"></a></div>
@@ -321,44 +339,6 @@ footer img{width:220px;height:auto;display:block}
 const C={blue:'#042e5f',cyan:'#16c3ea',orange:'#f04e2d',green:'#8dc63f',white:'#fff',grey:'#6294bf'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-/* tracks */
-const PH=(h,p)=>`<div class="ph sm"><h3>${h}</h3><p>(${p})</p></div>`;
-const WHY=(items)=>`<details class="why"><summary>למה זה חשוב?</summary><ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul></details>`;
-const UL=(a,cls)=>`<ul${cls?` class="${cls}"`:''}>${a.map(i=>`<li>${i}</li>`).join('')}</ul>`;
-const OPEN_HOW='<p>פתחו בשאלה שמזמינה תשובות חיוביות ואווירה טובה. חלקו את המשתתפים לזוגות או לשלשות; אם יש פחות מעשרה משתתפים, אפשר לשאול במליאה. בחרו שאלה אחת:</p>';
-const OPEN_WHY=WHY(['<b>חיבור ל"כאן ועכשיו":</b> עזרו למשתתפים להשאיר מאחור את רעשי היום־יום ולהגיע באמת לרגע הזה.','<b>יצירת אקלים ואווירה:</b> פתיחה מכבדת ונעימה, ב"מחשבות טובות ודיבורים טובים", מפשירה את המבוכה ומרככת את הציניות הראשונית.']);
-const FRAME={t:'מסגור המפגש',tm:'7–10 דקות',b:'<p>זהה בשני המסלולים. מה חשוב להסביר:</p>'+UL(['<b>רצף:</b> מתי הקבוצה נפגשה בפעם האחרונה?','<b>מטרה:</b> מה המטרה של המפגש הזה, ולמה חשוב לנו להיפגש דווקא עכשיו?','<b>איפה הרבעון עומד:</b> הרבעון נמצא בתקופה של חשיבה אסטרטגית. אנחנו בוחנים מחדש את הנחות היסוד שעליהן קמה התנועה, כדי לדייק את הדרך קדימה.','<b>מהלך הערב:</b> מה יקרה במפגש?'])+WHY(['<b>תיאום ציפיות:</b> כשהמשתתפים יודעים מה מטרת הערב ואיך הוא בנוי, המתח יורד וקל להם יותר להיפתח.','<b>יצירת אמון:</b> כשאתם מציגים את עצמכם, נוצר חיבור אליכם ואל הרבעון.','<b>גיוס קשב:</b> הפתיחה מסמנת ש"עכשיו מתחילים". למשל: "אנחנו בטוחים שבסוף הערב תצאו עם תובנות חדשות".'])};
-const HOPE_HOW='<p>במליאה, כל משתתף עונה במשפט. בחרו שאלה אחת:</p>';
-const END={t:'רפלקציה וסיכום',tm:'סיום הערב',b:'<p><b>לב, ראש, רגליים.</b> הרפלקציה חותמת את המפגש: ברגע הזה החוויה הופכת לסיפור ולמשמעות, וכל משתתף מגדיר לעצמו מה הוא לוקח איתו הביתה.</p>'+PH('דברי סיכום של המפגש ומבט קדימה','באחריות מאיה ורעות')};
-const TRACKS={
-a:[
- {t:'פתיחה: שבירת הקרח',tm:'כ־5 דקות · רשות',b:OPEN_HOW+UL(['מקום באזור ששווה לכם להכיר','חדשות טובות ששמעתי לאחרונה'],'q')+OPEN_WHY},
- FRAME,
- {t:'חכמת הלב: מה שלומי?',tm:'כ־12 דקות · ברביעיות',b:'<p>כדאי להכין שקף עם השאלות. חלקו לרביעיות, כדי שלכל אחד ואחת יהיה מספיק זמן לדבר.</p>'+UL(['מה שלומי?','מה שלומי בתנועה?','מה שלומי במדינה?'],'q')+'<p class="say">במסגור הסבירו שהתנועה בתהליך אסטרטגי. למשל: "התנועה נמצאת עכשיו בתהליך אסטרטגי, ולכן לא יהיו לנו תשובות לכל מה שיעלה כאן. אבל חשוב לנו מאוד לשמוע אתכם."</p>'},
- {t:'הקשבה: מי אני בשיח?',tm:'משחק קצר',b:'<p>משחק פתיחה קצר ומחמם שמכין את הקרקע לשיחה המורכבת ונותן כלים להקשיב באמת.</p><p><a class="btn" href="https://conversation-who-am-i.vercel.app/" target="_blank" rel="noopener">למשחק "מי אני בשיח?"</a></p>'},
- {t:'ליבת הערב: קפה שיחה סביב סוגיה אחת',tm:'שלשות או רביעיות',b:'<p>אפשר לבחור את הסוגיה יחד עם המשתתפים, בסקר קצר לפני המפגש.</p><ol><li>בחרו נושא או שאלה אקטואליים ורלוונטיים.</li><li>חלקו לשלשות או לרביעיות, מגוונות ככל האפשר (בלי לשאול ישירות, למשל למי הצביעו).</li><li>כל משתתף בתורו משתף 2 דקות במחשבות ובתחושות שלו לגבי השאלה.</li><li>שאר הקבוצה כותבים לו שאלות בשלוש "דרגות חוזק של קפה": חלש, בינוני וחזק. ככל שהקפה חזק יותר, השאלה עמוקה יותר.</li><li>המשתתף בוחר שאלה אחת מכל דרגה ועונה עליהן.</li><li>עוברים למשתתף הבא.</li></ol>'+PH('העזר הפדגוגי המעוצב','באחריות מיקה להעביר, כולל קלף הקפה חזק, בינוני, חלש במיתוג החדש')},
- {t:'תקווה ואוויר: שאלות לדרך',tm:'כ־10 דקות · במליאה',b:HOPE_HOW+UL(['מה ראיתי או שמעתי היום שנותן לי תקווה לגבי היכולת שלנו לדבר זה עם זה?','איזה משפט ששמעתי כאן הייתי רוצה לשמוע יותר בחוץ?','מי במפגש הזה חשב אחרת ממני, ובכל זאת הרגשתי שאנחנו באותו צד?','מה אני לוקח/ת מכאן ורוצה לתת למישהו אחר השבוע?','על מה אני רוצה לקחת אחריות, בבית, בעבודה או בקהילה, כדי לחזק את מה שהרגשתי כאן?'],'q')},
- END],
-b:[
- {t:'פתיחה: שבירת הקרח',tm:'כ־5 דקות · רשות',b:OPEN_HOW+UL(['משהו טוב שקרה לי לאחרונה','חדשות טובות ששמעתי לאחרונה','ספר / סרט / סדרה טובה שקראתי או צפיתי בה לאחרונה'],'q')+OPEN_WHY},
- FRAME,
- {t:'חכמת הלב: כרטיסיית הסוללה',tm:'כ־12 דקות · ברביעיות',b:'<p>כרטיסייה מעוצבת בצורת טלפון, בלי התייחסות לתנועה. חלקו לרביעיות, כדי שלכל אחד ואחת יהיה מספיק זמן לדבר.</p>'+UL(['מה מצב הסוללה שלי?','מה גומר לי מהר את הסוללה?','מה מטעין אותי?','במה אני מטעין אחרים?'],'q')+PH('כרטיסיית הסוללה המעוצבת','בעדכון ללוגו ולמיתוג החדש של הרבעון')},
- {t:'הקשבה',tm:'הכנה לשיחה',b:'<p>החלק הזה מכין את הקרקע לשיחה ונותן למשתתפים כלים להקשיב באמת.</p>'+PH('הקדמה להקשבה','הקדמה רלוונטית ומותאמת למשחק עצמו, שעוסקת בהקשבה')},
- {t:'ליבת הערב: משחק קלפים',tm:'שיחה פתוחה',b:'<p>בכל קלף שאלה שמזמינה שיחה רחבה, שלא מתמקדת בנושא אחד. המשתתפים מרימים קלף בתורם ועונים על השאלה שכתובה עליו.</p>'+UL(['שאלות שונות שמגרות את השיחה, ואחריהן שאלות העמקה','שאלה שיש לי על משהו שמישהו אחר אמר','משהו שלא אמרת'])+PH('הקלפים','הקלפים עצמם')},
- {t:'תקווה ואוויר: שאלות לדרך',tm:'כ־10 דקות · במליאה',b:HOPE_HOW+UL(['מה ראיתי או שמעתי היום שנותן לי תקווה לגבי היכולת שלנו לדבר זה עם זה?','איזה משפט ששמעתי כאן הייתי רוצה לשמוע יותר בחוץ?','מי במפגש הזה חשב אחרת ממני, ובכל זאת הרגשתי שאנחנו באותו צד?','מה אני לוקח/ת מכאן ורוצה לתת למישהו אחר השבוע?'],'q')},
- END]};
-let cur=null,shown=0;
-function drawPath(focus){
-  const S=TRACKS[cur];const p=$('path');
-  let h=`<div class="prog" aria-hidden="true">${S.map((_,i)=>`<i class="${i<shown?'on':''}"></i>`).join('')}</div>`;
-  h+=S.slice(0,shown).map((s,i)=>`<details class="st" id="st${i}" ${i===shown-1?'open':''}><summary><span class="n">${i+1}</span><h3>${s.t}</h3><span class="tm">${s.tm}</span></summary><div class="bd">${s.b}</div></details>`).join('');
-  h+='<div class="next">'+(shown<S.length?`<button class="btn" type="button" id="nx">לשלב הבא: ${S[shown].t.split(':')[0]}</button><button class="btn ghost" type="button" id="all">הצגת כל השלבים</button>`:`<a class="btn" href="#invite">להכנת הזמנה למפגש</a>`)+'</div>';
-  p.innerHTML=h;
-  if($('nx'))$('nx').onclick=()=>{shown++;drawPath(true)};
-  if($('all'))$('all').onclick=()=>{shown=S.length;drawPath(false)};
-  if(focus){const el=$('st'+(shown-1));if(el){const sm=el.querySelector('summary');sm.focus({preventScroll:true});el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'})}}
-}
-document.querySelectorAll('.track').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.t;shown=1;document.querySelectorAll('.track').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));drawPath(true)}));
 
 
 
@@ -483,6 +463,77 @@ $('dl').addEventListener('click',async()=>{
   catch(e){st.textContent=e&&e.code==='declined'?'ההורדה בוטלה.':'אפשר לשמור את ההזמנה בלחיצה ימנית (או לחיצה ארוכה בטלפון) על התמונה ובחירה ב"שמירת תמונה".'}
 });
 $('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(waText(data()));st.textContent='נוסח ההודעה הועתק.'}catch(e){st.textContent='לא הצלחנו להעתיק. אפשר לפתוח את ווצאפ דרך הכפתור.'}});
+/* plan builder */
+const PH=(h,p)=>`<div class="ph sm"><h3>${h}</h3><p>(${p})</p></div>`;
+const WHY=(items)=>`<details class="why"><summary>למה זה חשוב?</summary><ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul></details>`;
+const UL=(a,cls)=>`<ul${cls?` class="${cls}"`:''}>${a.map(i=>`<li>${i}</li>`).join('')}</ul>`;
+const OPEN_HOW='<p>פתחו בשאלה שמזמינה תשובות חיוביות ואווירה טובה. חלקו את המשתתפים לזוגות או לשלשות; אם יש פחות מעשרה משתתפים, אפשר לשאול במליאה. בחרו שאלה אחת:</p>';
+const OPEN_WHY=WHY(['<b>חיבור ל"כאן ועכשיו":</b> עזרו למשתתפים להשאיר מאחור את רעשי היום־יום ולהגיע באמת לרגע הזה.','<b>יצירת אקלים ואווירה:</b> פתיחה מכבדת ונעימה, ב"מחשבות טובות ודיבורים טובים", מפשירה את המבוכה ומרככת את הציניות הראשונית.']);
+const HOPE_HOW='<p>במליאה, כל משתתף עונה במשפט. בחרו שאלה אחת:</p>';
+const STG=[
+ {t:'פתיחה: ספידייטינג',tm:'כ־5 דקות · בזוגות או בשלשות · רשות',opts:[
+  {n:'מה טוב סביבנו',d:'שאלות על המקום ועל החדשות הטובות סביבנו.',b:OPEN_HOW+UL(['מקום באזור ששווה לכם להכיר','חדשות טובות ששמעתי לאחרונה'],'q')+OPEN_WHY},
+  {n:'מה טוב אצלי',d:'שאלות אישיות על רגעים טובים מהזמן האחרון.',b:OPEN_HOW+UL(['משהו טוב שקרה לי לאחרונה','חדשות טובות ששמעתי לאחרונה','ספר / סרט / סדרה טובה שקראתי או צפיתי בה לאחרונה'],'q')+OPEN_WHY}]},
+ {t:'מסגור',tm:'7–10 דקות',one:{b:'<p>מה חשוב להסביר:</p>'+UL(['<b>רצף:</b> מתי הקבוצה נפגשה בפעם האחרונה?','<b>מטרה:</b> מה המטרה של המפגש הזה, ולמה חשוב לנו להיפגש דווקא עכשיו?','<b>איפה הרבעון עומד:</b> הרבעון נמצא בתקופה של חשיבה אסטרטגית. אנחנו בוחנים מחדש את הנחות היסוד שעליהן קמה התנועה, כדי לדייק את הדרך קדימה.','<b>מהלך הערב:</b> מה יקרה במפגש?'])+WHY(['<b>תיאום ציפיות:</b> כשהמשתתפים יודעים מה מטרת הערב ואיך הוא בנוי, המתח יורד וקל להם יותר להיפתח.','<b>יצירת אמון:</b> כשאתם מציגים את עצמכם, נוצר חיבור אליכם ואל הרבעון.','<b>גיוס קשב:</b> הפתיחה מסמנת ש"עכשיו מתחילים". למשל: "אנחנו בטוחים שבסוף הערב תצאו עם תובנות חדשות".'])}},
+ {t:'חכמת הלב',tm:'כ־12 דקות · ברביעיות',opts:[
+  {n:'מה שלומי?',d:'סבב אישי שכולל גם התייחסות לתנועה.',b:'<p>כדאי להכין שקף עם השאלות. חלקו לרביעיות, כדי שלכל אחד ואחת יהיה מספיק זמן לדבר.</p>'+UL(['מה שלומי?','מה שלומי בתנועה?','מה שלומי במדינה?'],'q')+'<p class="say">במסגור הסבירו שהתנועה בתהליך אסטרטגי. למשל: "התנועה נמצאת עכשיו בתהליך אסטרטגי, ולכן לא יהיו לנו תשובות לכל מה שיעלה כאן. אבל חשוב לנו מאוד לשמוע אתכם."</p>'},
+  {n:'כרטיסיית הסוללה',d:'כרטיסייה בצורת טלפון, בלי התייחסות לתנועה.',b:'<p>חלקו לרביעיות, כדי שלכל אחד ואחת יהיה מספיק זמן לדבר.</p>'+UL(['מה מצב הסוללה שלי?','מה גומר לי מהר את הסוללה?','מה מטעין אותי?','במה אני מטעין אחרים?'],'q')+PH('כרטיסיית הסוללה המעוצבת','בעדכון ללוגו ולמיתוג החדש של הרבעון')}]},
+ {t:'הקשבה',tm:'הכנה לשיחה',opts:[
+  {n:'מי אני בשיח?',d:'משחק פתיחה קצר ומחמם שמלמד שיח על הדרך.',b:'<p>המשחק מכין את הקרקע לשיחה המורכבת ונותן כלים להקשיב באמת.</p><p><a class="btn" href="https://conversation-who-am-i.vercel.app/" target="_blank" rel="noopener">למשחק "מי אני בשיח?"</a></p>'},
+  {n:'הקדמה להקשבה',d:'הקדמה שמותאמת למשחק ועוסקת בהקשבה.',b:PH('הקדמה להקשבה','הקדמה רלוונטית ומותאמת למשחק עצמו, שעוסקת בהקשבה')}]},
+ {t:'דיון',tm:'ליבת הערב',opts:[
+  {n:'קפה שיחה: סוגיה אחת',d:'שיחת עומק מובנית סביב סוגיה אקטואלית אחת.',b:'<p>אפשר להחליט מראש, יחד עם המשתתפים, על מה רוצים לדבר.</p><ol><li>בחרו נושא או שאלה אקטואליים ורלוונטיים.</li><li>חלקו לשלשות או לרביעיות, מגוונות ככל האפשר (בלי לשאול ישירות, למשל למי הצביעו).</li><li>כל משתתף בתורו משתף 2 דקות במחשבות ובתחושות שלו לגבי השאלה.</li><li>שאר הקבוצה כותבים לו שאלות בשלוש "דרגות חוזק של קפה": חלש, בינוני וחזק. ככל שהקפה חזק יותר, השאלה עמוקה יותר.</li><li>המשתתף בוחר שאלה אחת מכל דרגה ועונה עליהן.</li><li>עוברים למשתתף הבא.</li></ol>'+PH('העזר הפדגוגי המעוצב','כולל קלף הקפה חזק, בינוני, חלש במיתוג החדש')},
+  {n:'קלפים שמזמינים שיחה',d:'שיחה פתוחה ורחבה, בלי להתמקד בנושא אחד.',b:'<p>המשתתפים מרימים קלף בתורם ועונים על השאלה שכתובה עליו.</p>'+UL(['שאלות שונות שמגרות את השיחה, ואחריהן שאלות העמקה','שאלה שיש לי על משהו שמישהו אחר אמר','משהו שלא אמרת'])+PH('הקלפים','הקלפים עצמם')}]},
+ {t:'תקווה ואוויר',tm:'כ־10 דקות · במליאה',opts:[
+  {n:'תקווה ואחריות',d:'שאלות לדרך שכוללות גם לקיחת אחריות.',b:HOPE_HOW+UL(['מה ראיתי או שמעתי היום שנותן לי תקווה לגבי היכולת שלנו לדבר זה עם זה?','איזה משפט ששמעתי כאן הייתי רוצה לשמוע יותר בחוץ?','מי במפגש הזה חשב אחרת ממני, ובכל זאת הרגשתי שאנחנו באותו צד?','מה אני לוקח/ת מכאן ורוצה לתת למישהו אחר השבוע?','על מה אני רוצה לקחת אחריות, בבית, בעבודה או בקהילה, כדי לחזק את מה שהרגשתי כאן?'],'q')},
+  {n:'תקווה',d:'ארבע שאלות לדרך, ממוקדות בתקווה ובחיבור.',b:HOPE_HOW+UL(['מה ראיתי או שמעתי היום שנותן לי תקווה לגבי היכולת שלנו לדבר זה עם זה?','איזה משפט ששמעתי כאן הייתי רוצה לשמוע יותר בחוץ?','מי במפגש הזה חשב אחרת ממני, ובכל זאת הרגשתי שאנחנו באותו צד?','מה אני לוקח/ת מכאן ורוצה לתת למישהו אחר השבוע?'],'q')}]},
+ {t:'רפלקציה',tm:'סיום הערב',one:{b:'<p><b>לב, ראש, רגליים.</b> הרפלקציה חותמת את המפגש: ברגע הזה החוויה הופכת לסיפור ולמשמעות, וכל משתתף מגדיר לעצמו מה הוא לוקח איתו הביתה.</p>'+PH('דברי סיכום של המפגש ומבט קדימה','באחריות מאיה ורעות')}}
+];
+const pick=STG.map(()=>null);let step=0;
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+function drawPlan(focus){
+  const S=STG[step];const done=i=>STG[i].one?i<step||pick[i]!==null:pick[i]!==null;
+  let h=`<ol class="steps">${STG.map((s,i)=>`<li><button type="button" class="sp${i===step?' cur':''}${done(i)?' ok':''}" data-i="${i}" ${i===step?'aria-current="step"':''}><b>${i+1}</b><span>${s.t.split(':')[0]}</span></button></li>`).join('')}</ol>`;
+  if(step<STG.length){
+    h+=`<div class="stg"><h3 id="stgH" tabindex="-1"><span class="sn">שלב ${step+1} מתוך ${STG.length}</span>${S.t}</h3><p class="tm2">${S.tm}</p>`;
+    if(S.one){h+=`<div class="one">${S.one.b}</div>`}
+    else{h+='<div class="opts">'+S.opts.map((o,k)=>`<div class="optc${pick[step]===k?' sel':''}${k?' b':''}"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M0 48 V0 A48 48 0 0 1 48 48Z" fill="${k?'#f04e2d':'#16c3ea'}"/></svg><p class="on">אפשרות ${k?'ב׳':'א׳'}</p><h4>${o.n}</h4><p class="od">${o.d}</p><div class="ob">${o.b}</div><button type="button" class="btn${pick[step]===k?'':' ghost'} choose" data-k="${k}" aria-pressed="${pick[step]===k}">${pick[step]===k?'נבחרה':'בוחרים באפשרות הזו'}</button></div>`).join('')+'</div>'}
+    h+=`<div class="next">${S.one?'<button class="btn" type="button" id="nx">ממשיכים לשלב הבא</button>':''}${step?'<button class="btn ghost" type="button" id="bk">לשלב הקודם</button>':''}</div></div>`;
+  } else {
+    h+=`<div class="stg fin"><h3 id="stgH" tabindex="-1">המערך שלכם מוכן</h3><ul class="sum">${STG.map((s,i)=>`<li><b>${s.t}</b><span>${s.one?'':STG[i].opts[pick[i]].n}</span></li>`).join('')}</ul><div class="next"><button class="btn big" type="button" id="mk">הפקת המערך המלא</button><button class="btn ghost" type="button" id="bk">לשלב הקודם</button></div></div>`;
+  }
+  $('path').innerHTML=h;
+  $('path').querySelectorAll('.sp').forEach(b=>b.onclick=()=>{step=+b.dataset.i;drawPlan(true)});
+  $('path').querySelectorAll('.choose').forEach(b=>b.onclick=()=>{pick[step]=+b.dataset.k;step++;drawPlan(true)});
+  if($('nx'))$('nx').onclick=()=>{pick[step]=0;step++;drawPlan(true)};
+  if($('bk'))$('bk').onclick=()=>{step--;drawPlan(true)};
+  if($('mk'))$('mk').onclick=makePlan;
+  if(focus){$('stgH').focus({preventScroll:true});$('path').scrollIntoView({behavior:rm,block:'start'})}
+}
+function planHTML(){
+  const intro=document.querySelector('#intro .story').cloneNode(true);intro.querySelector('#moreBtn')?.remove();const mr=intro.querySelector('#more');if(mr){mr.hidden=false;mr.removeAttribute('id')}
+  const bf=[...document.querySelectorAll('#before .item')].map(d=>`<h4>${d.querySelector('h3').textContent}</h4><p>${d.querySelector('p').textContent}</p>`).join('');
+  const bfl=document.querySelector('#before .lead').textContent;
+  const st=STG.map((s,i)=>{const o=s.one||s.opts[pick[i]];return `<section class="ps"><h3><span>${i+1}</span>${s.t}${s.one?'':` · ${o.n}`}</h3><p class="tm">${s.tm}</p>${o.b.replace(/<details class="why"><summary>(.*?)<\/summary>/g,'<div class="why"><h5>$1</h5>').replace(/<\/details>/g,'</div>').replace(/<a class="btn" href="([^"]+)"[^>]*>([^<]*)<\/a>/g,'$2: $1')}</section>`}).join('');
+  return `<article class="plan-doc"><header class="pd-h"><img src="${logoB.src}" alt="הרבעון הרביעי"><div><p class="pd-k">מערך מפגש</p><h2>נטענים מחדש</h2></div></header>
+<section class="ps"><h3>על המהלך</h3>${intro.innerHTML}</section>
+<section class="ps"><h3>רגע לפני: כך כולם ירגישו בבית</h3><p>${bfl}</p>${bf}</section>
+<h3 class="pd-sub">מהלך המפגש</h3>${st}</article>`;
+}
+const PLAN_CSS=`.plan-doc{font:16px/1.6 Heebo,Arial,sans-serif;color:#042e5f;max-width:820px;margin:0 auto;direction:rtl}.plan-doc .pd-h{display:flex;align-items:center;justify-content:space-between;flex-direction:row-reverse;border-bottom:4px solid #8dc63f;padding-bottom:14px;margin-bottom:20px}.plan-doc .pd-h img{width:150px}.plan-doc h2{font-size:40px;font-weight:900;margin:0;line-height:1}.plan-doc .pd-k{margin:0;color:#16c3ea;font-weight:700}.plan-doc .ps{border-top:1px solid rgba(4,46,95,.14);padding:16px 0;break-inside:avoid}.plan-doc .ps h3{font-size:22px;margin:0 0 4px;display:flex;gap:10px;align-items:center}.plan-doc .ps h3 span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:0 30px 0 0;background:#042e5f;color:#fff;font-size:15px}.plan-doc .tm{color:#6294bf;font-size:14px;margin:0 0 8px}.plan-doc .pd-sub{font-size:28px;font-weight:900;margin:26px 0 4px}.plan-doc .tag{font-size:22px;font-weight:800}.plan-doc h4{margin:10px 0 2px}.plan-doc .ph{border:2px dashed #16c3ea;border-radius:12px;padding:10px 14px;margin:8px 0}.plan-doc .ph h3{font-size:16px;margin:0}.plan-doc .ph p{margin:0;color:#6294bf}.plan-doc .say{border-right:3px solid #16c3ea;padding-right:12px;font-style:italic}.plan-doc .why h5{margin:8px 0 2px;font-size:15px}.plan-doc .q li{font-weight:700}`;
+function makePlan(){
+  $('plan').innerHTML=`<div class="wrap"><div class="pa"><h2>המערך שלכם</h2><div class="acts"><button class="btn" type="button" id="pdl">הורדת המערך</button><button class="btn ghost" type="button" id="ppr">הדפסה או שמירה כ־PDF</button></div><p class="status muted" id="pst" aria-live="polite"></p></div>${planHTML()}</div>`;
+  $('plan').hidden=false;$('plan').scrollIntoView({behavior:rm,block:'start'});
+  $('ppr').onclick=()=>{try{window.print()}catch(e){}setTimeout(()=>{if(window.parent!==window)$('pst').textContent='בתוך Claude אי אפשר להדפיס. באתר עצמו הכפתור פותח הדפסה ושמירה כ־PDF.'},300)};
+  $('pdl').onclick=async()=>{const doc=`<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>נטענים מחדש · המערך שלי</title><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800;900&display=swap" rel="stylesheet"><style>body{margin:24px}${PLAN_CSS}</style></head><body>${planHTML()}</body></html>`;
+    const blob=new Blob([doc],{type:'text/html'});const name='מערך-נטענים-מחדש.html';
+    try{if(!dlns&&window.claude&&window.claude.use)dlns=await window.claude.use('downloads');
+      if(!dlns){const u=URL.createObjectURL(blob);const l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);$('pst').textContent='המערך ירד למכשיר.';return}
+      await dlns.save({filename:name,data:blob});$('pst').textContent='המערך נשמר.'}
+    catch(e){$('pst').textContent=e&&e.code==='declined'?'ההורדה בוטלה.':'לא הצלחנו להוריד כאן. אפשר להשתמש בהדפסה.'}};
+}
+{const ps=document.createElement('style');ps.textContent=PLAN_CSS;document.head.appendChild(ps)}
+drawPlan(false);
 const SAMPLE={comm:'קהילת מודיעין',l1:'יום חמישי, 10.12.2026',l2:'ל׳ בכסלו התשפ״ז · נר שביעי של חנוכה',cn:7,timeTxt:'20:00–21:30',place:'רחוב הדקל 12, מודיעין',rsvp:'050-1234567',note:'ערב של שיחה טובה, סופגניות ואור. מביאים חבר או חברה.',th:'b'};
 const go=()=>{render(SAMPLE);render()};
 logoB.onload=logoW.onload=go;
