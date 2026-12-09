@@ -61,6 +61,9 @@ nav a:hover{color:var(--cyan)}
 .ph.sm h3{font-size:17px}
 .intro .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;align-items:start}
 /* generator */
+.gen .wrap.op{display:block}
+.opener{width:100%}
+#genBody:not([hidden]){margin-top:28px;animation:rise .5s ease both}
 .gen .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .gen h2{margin-bottom:8px}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;margin-top:18px;align-items:start}
@@ -178,9 +181,16 @@ footer img{width:220px;height:auto;display:block}
 </section>
 
 <section class="band gen" id="invite" style="border-top:1px solid var(--line)">
-  <div class="wrap">
+  <div class="wrap op">
+    <button type="button" class="track opener" id="opn" aria-expanded="false" aria-controls="genBody">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M0 48 V0 A48 48 0 0 1 48 48Z" fill="#16c3ea"/></svg>
+      <span class="tn">הזמנה למפגש</span>
+      <span class="tt">מכינים הזמנה מעוצבת בדקה</span>
+      <span class="go" id="opnGo">לפתיחה</span>
+    </button>
+  </div>
+  <div class="wrap" id="genBody" hidden>
     <div>
-      <h2>מכינים הזמנה למפגש</h2>
       <div class="ph sm"><h3>נוסח ההזמנה</h3><p>(הנוסח הסופי ייקבע לאחר בדיקה מול רעות)</p></div>
       <form id="f" autocomplete="off">
         <label class="f"><span>קהילה או יישוב <small>(לא חובה)</small></span><input id="comm" maxlength="40"></label>
@@ -409,6 +419,10 @@ let tm;const later=()=>{clearTimeout(tm);tm=setTimeout(render,120)};
 $('f').addEventListener('input',later);$('f').addEventListener('change',later);
 $('f').addEventListener('submit',e=>e.preventDefault());
 document.querySelectorAll('input[name=dm]').forEach(r=>r.addEventListener('change',()=>{const h=document.querySelector('input[name=dm]:checked').value==='h';$('hWrap').hidden=!h;$('gWrap').hidden=h;syncH(h)}));
+const openGen=(on)=>{$('genBody').hidden=!on;$('opn').setAttribute('aria-expanded',String(on));$('opn').setAttribute('aria-pressed',String(on));$('opnGo').textContent=on?'סגירה':'לפתיחה';if(on)render()};
+$('opn').addEventListener('click',()=>openGen($('genBody').hidden));
+document.querySelectorAll('a[href="#invite"]').forEach(l=>l.addEventListener('click',()=>openGen(true)));
+if(location.hash==='#invite')openGen(true);
 const st=$('st');
 let dlns=null;
 $('dl').addEventListener('click',async()=>{
