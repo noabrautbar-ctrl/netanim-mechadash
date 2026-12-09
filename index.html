@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>נטענים מחדש · מפגשי קהילות</title>
-<meta name="claude:search" content="דף נחיתה בעברית למערך מפגשי קהילות סביב חנוכה וחודש דצמבר, נטענים מחדש, של הרבעון הרביעי. המארחים ממלאים תאריך, שעה ומקום ומקבלים הזמנה מעוצבת להורדה כתמונה או לשליחה בווצאפ. כולל בחירה בין שני מסלולי מפגש ששלביהם נפתחים בהדרגה, הכנות לפני המפגש ומקומות שמורים לתוכן שעוד יתווסף. עיצוב כחול ולבן עם רבעי עיגולים בצבעי המותג.">
+<meta name="claude:search" content="דף נחיתה בעברית למערך מפגשי קהילות סביב חנוכה וחודש דצמבר, נטענים מחדש, של הרבעון הרביעי. המארחים ממלאים תאריך, שעה ומקום ומקבלים הזמנה מעוצבת להורדה כתמונה או לשליחה בווצאפ. הדף בנוי מארבעה אריחים שנפתחים בלחיצה, וכולל בחירה בין שני מסלולי מפגש ששלביהם נפתחים בהדרגה, הכנות לפני המפגש ומקומות שמורים לתוכן שעוד יתווסף. עיצוב כחול ולבן עם רבעי עיגולים בצבעי המותג.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
@@ -160,6 +160,27 @@ h2.oh{font:inherit;letter-spacing:0;margin:0;line-height:1.65}
 .blue .track{border-color:rgba(255,255,255,.25)}
 .blue .track[aria-pressed=true]{background:#0b3c74;border-color:var(--cyan)}
 .track.opener[aria-pressed=true] .go{background:transparent;color:inherit;border:2px solid var(--cyan)}
+/* tiles */
+.tiles{padding-block:clamp(24px,3.5vw,48px)}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.tile{position:relative;display:grid;align-content:start;gap:6px;min-height:230px;text-align:right;font:inherit;border-radius:22px;padding:28px 28px 24px;padding-inline-end:132px;cursor:pointer;overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s}
+.tile.lt{background:#fff;color:var(--blue);border:2px solid var(--line)}
+.tile.dk{background:var(--blue);color:#fff;border:2px solid var(--blue)}
+.tile:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(4,46,95,.16)}
+.tile[aria-expanded=true]{border-color:var(--cyan);box-shadow:0 0 0 3px var(--cyan)}
+.tile:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.tile .ti{position:absolute;left:24px;bottom:24px;width:88px;height:88px}
+.tile .tn{font-size:clamp(26px,2.6vw,32px);font-weight:900;line-height:1.1}
+.tile .tt{font-size:18px;font-weight:700;opacity:.92}
+.tile .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tile .chips span{font-size:14px;font-weight:500;border:1.5px solid currentColor;border-radius:999px;padding:2px 12px;opacity:.85;white-space:nowrap}
+.tile .go{margin-top:14px;justify-self:start;font-weight:700;color:var(--blue);background:var(--cyan);border-radius:999px;padding:8px 20px}
+.tile[aria-expanded=true] .go{background:transparent;color:inherit;border:2px solid var(--cyan);padding:6px 18px}
+.panel:not([hidden]){animation:rise .5s ease both}
+.panel{border-top:1px solid var(--line)}
+.xbtn{position:absolute;top:clamp(20px,3vw,40px);left:max(5vw,16px);min-height:44px;padding:6px 18px;font-size:15px;z-index:1}
+.panel h2{padding-inline-end:120px}
+@media(max-width:700px){.tgrid{grid-template-columns:minmax(0,1fr)}.tile{min-height:0;padding-inline-end:28px;padding-bottom:28px}.tile .ti{width:64px;height:64px;left:18px;bottom:18px}}
 footer .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between}
 footer img{width:220px;height:auto;display:block}
 .closing{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;margin-bottom:48px}
@@ -180,24 +201,19 @@ footer img{width:220px;height:auto;display:block}
   <svg class="qp" viewBox="0 0 150 110" aria-hidden="true"><path d="M0 90 V20 A70 70 0 0 1 70 90Z" fill="#16c3ea"/><path d="M76 90 A62 62 0 0 1 138 28 V90Z" fill="#f04e2d"/><rect x="0" y="96" width="150" height="14" fill="#8dc63f"/></svg>
 </header>
 
-<section class="band intro" id="intro">
+<section class="band tiles"><div class="wrap"><div class="tgrid"><button type="button" class="tile lt" data-open="intro" aria-expanded="false" aria-controls="intro"><svg class="ti" viewBox="0 0 96 96" aria-hidden="true"><path d="M8 80 A40 40 0 0 1 48 40 V80Z" fill="#16c3ea"/><path d="M48 40 A40 40 0 0 1 88 80 H48Z" fill="#f04e2d"/><rect x="0" y="84" width="96" height="10" fill="#8dc63f"/></svg><span class="tn">על המהלך</span><span class="tt">למה נפגשים דווקא עכשיו</span><span class="chips"><span>הקדמה</span><span>על המהלך כולו</span></span><span class="go">לפתיחה</span></button><button type="button" class="tile dk" data-open="invite" aria-expanded="false" aria-controls="invite"><svg class="ti" viewBox="0 0 96 96" aria-hidden="true"><path d="M50 44 V4 A40 40 0 0 1 90 44Z" fill="#16c3ea"/><path d="M46 48 V88 A40 40 0 0 1 6 48Z" fill="#f04e2d"/><rect x="50" y="78" width="46" height="10" fill="#8dc63f"/></svg><span class="tn">הזמנה למפגש</span><span class="tt">מכינים הזמנה מעוצבת בדקה</span><span class="chips"><span>תאריך עברי או לועזי</span><span>הורדה</span><span>ווצאפ</span></span><span class="go">לפתיחה</span></button><button type="button" class="tile dk" data-open="before" aria-expanded="false" aria-controls="before"><svg class="ti" viewBox="0 0 96 96" aria-hidden="true"><path d="M44 18 A30 30 0 0 0 44 78Z" fill="#16c3ea"/><path d="M52 18 A30 30 0 0 1 52 78Z" fill="#f04e2d"/><rect x="0" y="84" width="96" height="10" fill="#8dc63f"/></svg><span class="tn">רגע לפני</span><span class="tt">כך כולם ירגישו בבית</span><span class="chips"><span>ניהול זמנים</span><span>סידור המרחב</span><span>היכרות עם הקהל</span><span>אירוח וכיבוד</span></span><span class="go">לפתיחה</span></button><button type="button" class="tile lt" data-open="flow" aria-expanded="false" aria-controls="flow"><svg class="ti" viewBox="0 0 96 96" aria-hidden="true"><path d="M16 6 H80 A32 32 0 0 1 16 6Z" fill="#16c3ea"/><path d="M16 84 A32 32 0 0 1 80 84Z" fill="#f04e2d"/><rect x="0" y="86" width="96" height="10" fill="#8dc63f"/></svg><span class="tn">מהלך המפגש</span><span class="tt">ערב אחד, שני מסלולים לבחירה</span><span class="chips"><span>מסלול א'</span><span>מסלול ב'</span><span>7 שלבים</span></span><span class="go">לפתיחה</span></button></div></div></section>
+
+<section class="band intro panel" id="intro" hidden><button type="button" class="btn ghost xbtn" data-close>סגירה</button>
   <div class="wrap">
     <h2>על המהלך</h2>
     <div class="ph"><h3>הקדמה</h3><p>(כמה מילים על המהלך כולו מרעות ומאיה)</p></div>
   </div>
 </section>
 
-<section class="band gen" id="invite" style="border-top:1px solid var(--line)">
-  <div class="wrap op">
-    <button type="button" class="track opener" id="opn" aria-expanded="false" aria-controls="genBody">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M0 48 V0 A48 48 0 0 1 48 48Z" fill="#16c3ea"/></svg>
-      <span class="tn">הזמנה למפגש</span>
-      <span class="tt">מכינים הזמנה מעוצבת בדקה</span>
-      <span class="go" id="opnGo">לפתיחה</span>
-    </button>
-  </div>
-  <div class="wrap" id="genBody" hidden>
+<section class="band gen panel" id="invite" hidden><button type="button" class="btn ghost xbtn" data-close>סגירה</button>
+  <div class="wrap" id="genBody">
     <div>
+      <h2>מכינים הזמנה למפגש</h2>
       <div class="ph sm"><h3>נוסח ההזמנה</h3><p>(הנוסח הסופי ייקבע לאחר בדיקה מול רעות)</p></div>
       <form id="f" autocomplete="off">
         <label class="f"><span>קהילה או יישוב <small>(לא חובה)</small></span><input id="comm" maxlength="40"></label>
@@ -233,9 +249,9 @@ footer img{width:220px;height:auto;display:block}
   </div>
 </section>
 
-<section class="band blue before" id="before">
+<section class="band blue before panel" id="before" hidden><button type="button" class="btn ghost xbtn" data-close>סגירה</button>
   <div class="wrap">
-    <h2>רגע לפני: כמה דברים שכדאי לשים לב</h2>
+    <h2>רגע לפני: כך כולם ירגישו בבית</h2>
     <p class="lead" style="margin-top:14px;color:#dbe8f5">מפגש טוב מתחיל עוד לפני שהמשתתפים נכנסים לחדר. ההכנה שלכם, גם בפרטים הקטנים, עוזרת לכל אחד ואחת להרגיש שמחכים להם, שהקול שלהם חשוב ושיש להם מקום בשיחה.</p>
     <div class="grid">
       <div class="item"><h3>ניהול זמנים</h3><p>כשעומדים בזמנים, מכבדים את המשתתפים. הקפידו על הזמן שהקציתם, כדי שאף אחד לא יצטרך לצאת לפני שהמפגש מסתיים.</p></div>
@@ -247,7 +263,7 @@ footer img{width:220px;height:auto;display:block}
   <svg class="qp" viewBox="0 0 150 110" aria-hidden="true"><path d="M0 90 V20 A70 70 0 0 1 70 90Z" fill="#16c3ea"/><path d="M76 90 A62 62 0 0 1 138 28 V90Z" fill="#f04e2d"/><rect x="0" y="96" width="150" height="14" fill="#8dc63f"/></svg>
 </section>
 
-<section class="band" id="flow">
+<section class="band panel" id="flow" hidden><button type="button" class="btn ghost xbtn" data-close>סגירה</button>
   <div class="wrap">
     <h2>מהלך המפגש</h2>
     <div class="tracks" role="group" aria-label="בחירת מסלול">
@@ -426,20 +442,15 @@ let tm;const later=()=>{clearTimeout(tm);tm=setTimeout(render,120)};
 $('f').addEventListener('input',later);$('f').addEventListener('change',later);
 $('f').addEventListener('submit',e=>e.preventDefault());
 document.querySelectorAll('input[name=dm]').forEach(r=>r.addEventListener('change',()=>{const h=document.querySelector('input[name=dm]:checked').value==='h';$('hWrap').hidden=!h;$('gWrap').hidden=h;syncH(h)}));
-const openGen=(on)=>{$('genBody').hidden=!on;$('opn').setAttribute('aria-expanded',String(on));$('opn').setAttribute('aria-pressed',String(on));$('opnGo').textContent=on?'סגירה':'לפתיחה';if(on)render()};
-$('opn').addEventListener('click',()=>openGen($('genBody').hidden));
-document.querySelectorAll('a[href="#invite"]').forEach(l=>l.addEventListener('click',()=>openGen(true)));
-if(location.hash==='#invite')openGen(true);
-const SECS=[['intro','על המהלך','הקדמה למהלך כולו','c'],['before','רגע לפני','כמה דברים שכדאי לשים לב אליהם','o'],['flow','מהלך המפגש','בוחרים מסלול, ושלב אחרי שלב','c']];
-const QSVG=c=>c==='o'?'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M48 48 V0 A48 48 0 0 0 0 48Z" fill="#f04e2d"/></svg>':'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M0 48 V0 A48 48 0 0 1 48 48Z" fill="#16c3ea"/></svg>';
-const secOpen={};
-SECS.forEach(([id,tn,tt,c])=>{const sec=$(id);sec.classList.add('cl');const w=sec.querySelector('.wrap');const old=w.querySelector('h2');old.remove();
-  const body=document.createElement('div');body.id=id+'Body';body.className='secbody';body.hidden=true;while(w.firstChild)body.appendChild(w.firstChild);
-  w.classList.add('op');w.innerHTML=`<h2 class="oh"><button type="button" class="track opener" aria-expanded="false" aria-controls="${id}Body">${QSVG(c)}<span class="tn">${tn}</span><span class="tt">${tt}</span><span class="go">לפתיחה</span></button></h2>`;w.appendChild(body);
-  const b=w.querySelector('button');secOpen[id]=on=>{body.hidden=!on;b.setAttribute('aria-expanded',String(on));b.setAttribute('aria-pressed',String(on));b.querySelector('.go').textContent=on?'סגירה':'לפתיחה'};
-  b.addEventListener('click',()=>secOpen[id](body.hidden));
-  document.querySelectorAll(`a[href="#${id}"]`).forEach(l=>l.addEventListener('click',()=>secOpen[id](true)));
-  if(location.hash==='#'+id)secOpen[id](true)});
+const PANELS=['intro','invite','before','flow'];
+function openP(id,on,scroll){PANELS.forEach(k=>{const v=k===id&&on;$(k).hidden=!v;const t=document.querySelector(`.tile[data-open="${k}"]`);t.setAttribute('aria-expanded',String(v));t.querySelector('.go').textContent=v?'סגירה':'לפתיחה'});
+  if(on&&id==='invite')render();
+  if(on&&scroll)$(id).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  if(!on)document.querySelector(`.tile[data-open="${id}"]`).focus()}
+document.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',()=>openP(t.dataset.open,$(t.dataset.open).hidden,true)));
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>openP(b.closest('section').id,false)));
+document.querySelectorAll('a[href^="#"]').forEach(l=>{const id=l.getAttribute('href').slice(1);if(PANELS.includes(id))l.addEventListener('click',e=>{e.preventDefault();openP(id,true,true)})});
+if(PANELS.includes(location.hash.slice(1)))openP(location.hash.slice(1),true,true);
 const st=$('st');
 let dlns=null;
 $('dl').addEventListener('click',async()=>{
