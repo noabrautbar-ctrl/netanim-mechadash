@@ -359,11 +359,12 @@ footer img{width:220px;height:auto;display:block}
         <label class="f">תאריך המפגש<input type="date" id="a_date" required></label>
         <label class="f"><span>שעת המפגש <small>(בשביל התזכורות)</small></span><input type="time" id="a_time"></label>
         <label class="f">מקום<input id="a_place" required maxlength="60" placeholder="יישוב או כתובת"></label>
-        <p class="hint span">קהילה, תאריך ומקום הם שדות חובה.</p>
+        <label class="f span">תמונות<input type="file" id="a_files" accept="image/*" multiple required></label>
+        <p class="hint span">קהילה, תאריך, מקום ותמונות הם שדות חובה. התמונות נשמרות בתיקייה של המפגש באלבום התנועתי.</p>
         <div class="acts span"><button class="btn" type="submit">שליחת התמונות לאלבום</button></div>
         <p class="status span" id="ast" aria-live="polite"></p>
       </form>
-      <div class="ph sm" id="aph"><h3>יעד האלבום</h3><p>(הקישור לאלבום התנועתי יחובר כאן)</p></div>
+      
     </div>
     <div class="rem">
       <h3 class="alh">תזכורות</h3>
@@ -608,10 +609,15 @@ $('r1').addEventListener('click',()=>{const a=needDate();if(!a)return;if(!a.time
   saveFile('תזכורת-לצלם.ics',new Blob([ics(st,90,`נטענים מחדש · מפגש${a.comm?' '+a.comm:''}`,desc,60)],{type:'text/calendar'}),$('ast'),'התזכורת נוצרה. פתחו את הקובץ כדי להוסיף אותה ליומן.')});
 $('r2').addEventListener('click',()=>{const a=needDate();if(!a)return;const st=parseD(a.date);st.setDate(st.getDate()+1);st.setHours(10,0,0,0);
   saveFile('תזכורת-להעלות-תמונות.ics',new Blob([ics(st,15,'להעלות את התמונות מהמפגש לאלבום','הגיע הזמן לשתף את התמונות מהמפגש באלבום התנועתי של הרבעון.\n'+SITE+'#album',0)],{type:'text/calendar'}),$('ast'),'התזכורת נוצרה. פתחו את הקובץ כדי להוסיף אותה ליומן.')});
-$('af').addEventListener('submit',e=>{e.preventDefault();const a=ad();const miss=[['a_comm',a.comm],['a_date',a.date],['a_place',a.place]].filter(x=>!x[1]);
-  if(miss.length){$('ast').textContent='חסרים פרטי חובה: קהילה, תאריך ומקום.';$(miss[0][0]).focus();return}
+function shrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const k=Math.min(1,2000/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.86).split(',')[1])};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
+$('af').addEventListener('submit',async e=>{e.preventDefault();const a=ad();const files=[...$('a_files').files];const miss=[['a_comm',a.comm],['a_date',a.date],['a_place',a.place],['a_files',files.length]].filter(x=>!x[1]);
+  if(miss.length){$('ast').textContent='חסרים פרטי חובה: קהילה, תאריך, מקום ותמונות.';$(miss[0][0]).focus();return}
   if(!ALBUM_URL){$('ast').textContent='האלבום עוד לא מחובר. אפשר לחזור לכאן בקרוב.';return}
-  window.open(ALBUM_URL,'_blank','noopener')});
+  if(window.parent!==window){$('ast').textContent='שליחת תמונות עובדת באתר עצמו: '+SITE;return}
+  const btn=e.submitter||$('af').querySelector('button[type=submit]');btn.disabled=true;let ok=0;
+  for(let i=0;i<files.length;i++){$('ast').textContent=`מעלים תמונה ${i+1} מתוך ${files.length}…`;
+    try{const data=await shrink(files[i]);await fetch(ALBUM_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({comm:a.comm,date:a.date,place:a.place,filename:(files[i].name||'photo').replace(/\.[^.]+$/,'')+'.jpg',type:'image/jpeg',data})});ok++}catch(err){}}
+  btn.disabled=false;$('ast').textContent=ok===files.length?`תודה! ${ok} תמונות נשלחו לאלבום.`:`נשלחו ${ok} מתוך ${files.length} תמונות. אפשר לנסות שוב את השאר.`;if(ok)$('a_files').value=''});
 const SAMPLE={comm:'קהילת מודיעין',l1:'יום חמישי, 10.12.2026',l2:'ל׳ בכסלו התשפ״ז · נר שביעי של חנוכה',cn:7,timeTxt:'20:00–21:30',place:'רחוב הדקל 12, מודיעין',rsvp:'050-1234567',note:'ערב של שיחה טובה, סופגניות ואור. מביאים חבר או חברה.',th:'b'};
 const go=()=>{render(SAMPLE);render()};
 logoB.onload=logoW.onload=go;
