@@ -184,6 +184,13 @@ h2.oh{font:inherit;letter-spacing:0;margin:0;line-height:1.65}
 .logo-link{display:block;border-radius:6px}
 .logo-link:hover img{opacity:.88}
 .logo-link:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+.before .item summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
+.before .item summary::-webkit-details-marker{display:none}
+.before .item summary::after{content:"";flex:none;width:10px;height:10px;border-left:2.5px solid var(--cyan);border-bottom:2.5px solid var(--cyan);transform:rotate(-45deg);transition:transform .2s;margin-top:-4px}
+.before .item[open] summary::after{transform:rotate(135deg);margin-top:4px}
+.before .item h3{margin:0}
+.before .item[open] p{animation:rise .3s ease both;margin-top:6px}
+.before .grid{align-items:start}
 footer .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between}
 footer img{width:220px;height:auto;display:block}
 .closing{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;margin-bottom:48px}
@@ -269,10 +276,10 @@ footer img{width:220px;height:auto;display:block}
     <h2>רגע לפני: כך כולם ירגישו בבית</h2>
     <p class="lead" style="margin-top:14px;color:#dbe8f5">מפגש טוב מתחיל עוד לפני שהמשתתפים נכנסים לחדר. ההכנה שלכם, גם בפרטים הקטנים, עוזרת לכל אחד ואחת להרגיש שמחכים להם, שהקול שלהם חשוב ושיש להם מקום בשיחה.</p>
     <div class="grid">
-      <div class="item"><h3>ניהול זמנים</h3><p>כשעומדים בזמנים, מכבדים את המשתתפים. הקפידו על הזמן שהקציתם, כדי שאף אחד לא יצטרך לצאת לפני שהמפגש מסתיים.</p></div>
-      <div class="item"><h3>סידור המרחב</h3><p>שבו במעגל, או בכמה חצאי מעגלים אם החדר לא מאפשר מעגל אחד. ישיבה כזו מזמינה שיחה בין שווים, ולא מפגש של במה וקהל. התאימו את ההפעלות לגודל החדר ולציוד שיש בו, וחברו את הציוד הטכנולוגי מראש.</p></div>
-      <div class="item"><h3>היכרות עם הקהל</h3><p>התאימו את הפעילות לגיל ולרקע המגזרי של המשתתפים. דאגו לתת תיווך למי שמתקשה עם כלים דיגיטליים.</p></div>
-      <div class="item"><h3>אירוח וכיבוד</h3><p>ודאו שהכיבוד מתאים לכולם מבחינת כשרות, רגישויות למזון ונגישות, כדי שכל משתתף ירגיש שהוא מוזמן.</p></div>
+      <details class="item"><summary><h3>ניהול זמנים</h3></summary><p>כשעומדים בזמנים, מכבדים את המשתתפים. הקפידו על הזמן שהקציתם, כדי שאף אחד לא יצטרך לצאת לפני שהמפגש מסתיים.</p></details>
+      <details class="item"><summary><h3>סידור המרחב</h3></summary><p>שבו במעגל, או בכמה חצאי מעגלים אם החדר לא מאפשר מעגל אחד. ישיבה כזו מזמינה שיחה בין שווים, ולא מפגש של במה וקהל. התאימו את ההפעלות לגודל החדר ולציוד שיש בו, וחברו את הציוד הטכנולוגי מראש.</p></details>
+      <details class="item"><summary><h3>היכרות עם הקהל</h3></summary><p>התאימו את הפעילות לגיל ולרקע המגזרי של המשתתפים. דאגו לתת תיווך למי שמתקשה עם כלים דיגיטליים.</p></details>
+      <details class="item"><summary><h3>אירוח וכיבוד</h3></summary><p>ודאו שהכיבוד מתאים לכולם מבחינת כשרות, רגישויות למזון ונגישות, כדי שכל משתתף ירגיש שהוא מוזמן.</p></details>
     </div>
   </div>
   <svg class="qp bat" viewBox="0 0 184 92" aria-hidden="true"><rect x="0" y="33" width="12" height="26" rx="4" fill="#fff"/><rect x="16" y="6" width="164" height="80" rx="16" fill="none" stroke="#fff" stroke-width="5"/><rect class="c c1" x="140" y="18" width="28" height="56" rx="7" fill="#8dc63f"/><rect class="c c2" x="104" y="18" width="28" height="56" rx="7" fill="#16c3ea"/><rect class="c c3" x="68" y="18" width="28" height="56" rx="7" fill="#16c3ea"/><rect class="c c4" x="32" y="18" width="28" height="56" rx="7" fill="#f04e2d"/></svg>
@@ -465,6 +472,7 @@ $('opn').addEventListener('click',()=>openGen($('genBody').hidden));
 document.querySelectorAll('a[href="#invite"]').forEach(l=>l.addEventListener('click',()=>openGen(true)));
 if(location.hash==='#invite')openGen(true);
 $('moreBtn').addEventListener('click',()=>{const o=$('more').hidden;$('more').hidden=!o;$('moreBtn').setAttribute('aria-expanded',String(o));$('moreBtn').textContent=o?'הצגת פחות':'להמשך קריאה'});
+if(matchMedia('(hover: hover)').matches)document.querySelectorAll('.before .item').forEach(d=>{d.addEventListener('mouseenter',()=>d.open=true);d.addEventListener('mouseleave',()=>d.open=false)});
 const st=$('st');
 let dlns=null;
 $('dl').addEventListener('click',async()=>{
