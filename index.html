@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>נטענים מחדש · מפגשי קהילות</title>
-<meta name="claude:search" content="דף נחיתה בעברית למערך מפגשי קהילות סביב חנוכה וחודש דצמבר, נטענים מחדש, של הרבעון הרביעי. המארחים ממלאים תאריך, שעה ומקום ומקבלים הזמנה מעוצבת להורדה כתמונה או לשליחה בווצאפ. הדף בנוי מארבעה אריחים שנפתחים בלחיצה, וכולל בחירה בין שני מסלולי מפגש ששלביהם נפתחים בהדרגה, הכנות לפני המפגש ומקומות שמורים לתוכן שעוד יתווסף. עיצוב כחול ולבן עם רבעי עיגולים בצבעי המותג.">
+<meta name="claude:search" content="דף נחיתה בעברית למערך מפגשי קהילות סביב חנוכה וחודש דצמבר, נטענים מחדש, של הרבעון הרביעי. המארחים ממלאים תאריך, שעה ומקום ומקבלים הזמנה מעוצבת להורדה כתמונה או לשליחה בווצאפ. הדף כולל מחולל הזמנות שנפתח בלחיצה, בחירה בין שני מסלולי מפגש ששלביהם נפתחים בהדרגה, הכנות לפני המפגש ומקומות שמורים לתוכן שעוד יתווסף. עיצוב כחול ולבן עם רבעי עיגולים בצבעי המותג.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
@@ -153,37 +153,22 @@ input[type=date],input[type=time]{direction:ltr;text-align:right}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 @media(prefers-reduced-motion:reduce){.st{animation:none}}
 @media(max-width:600px){.st .bd{padding-inline-start:20px}.before .grid{grid-template-columns:minmax(0,1fr)}}
-.band.cl,.band.gen{padding-block:clamp(18px,2.6vw,32px)}
 h2.oh{font:inherit;letter-spacing:0;margin:0;line-height:1.65}
 .secbody:not([hidden]){margin-top:28px;animation:rise .5s ease both}
 .secbody>.ph{max-width:720px}
 .blue .track{border-color:rgba(255,255,255,.25)}
 .blue .track[aria-pressed=true]{background:#0b3c74;border-color:var(--cyan)}
 .track.opener[aria-pressed=true] .go{background:transparent;color:inherit;border:2px solid var(--cyan)}
-/* tiles */
-.tiles{padding-block:clamp(24px,3.5vw,48px)}
-.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.tile{position:relative;display:grid;align-content:start;gap:6px;min-height:230px;text-align:right;font:inherit;border-radius:22px;padding:28px 28px 24px;padding-inline-end:132px;cursor:pointer;overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s}
-.tile.lt{background:#fff;color:var(--blue);border:2px solid var(--line)}
-.tile.dk{background:var(--blue);color:#fff;border:2px solid var(--blue)}
-.tile:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(4,46,95,.16)}
-.tile[aria-expanded=true]{border-color:var(--cyan);box-shadow:0 0 0 3px var(--cyan)}
-.tile:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
-.tile .ti{position:absolute;left:24px;bottom:24px;width:88px;height:88px}
-.tile .tn{font-size:clamp(26px,2.6vw,32px);font-weight:900;line-height:1.1}
-.tile .tt{font-size:18px;font-weight:700;opacity:.92}
-.tile .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.tile .chips span{font-size:14px;font-weight:500;border:1.5px solid currentColor;border-radius:999px;padding:2px 12px;opacity:.85;white-space:nowrap}
-.tile .go{margin-top:14px;justify-self:start;font-weight:700;color:var(--blue);background:var(--cyan);border-radius:999px;padding:8px 20px}
-.tile[aria-expanded=true] .go{background:transparent;color:inherit;border:2px solid var(--cyan);padding:6px 18px}
-.panel:not([hidden]){animation:rise .5s ease both}
-.panel{border-top:1px solid var(--line)}
-.xbtn{position:absolute;top:clamp(20px,3vw,40px);left:max(5vw,16px);min-height:44px;padding:6px 18px;font-size:15px;z-index:1}
-.panel h2{padding-inline-end:120px}
-@media(max-width:700px){.tgrid{grid-template-columns:minmax(0,1fr)}.tile{min-height:0;padding-inline-end:28px;padding-bottom:28px}.tile .ti{width:64px;height:64px;left:18px;bottom:18px}}
 .story{font-size:18px;max-width:64ch}
 .story .tag{font-size:clamp(22px,2.4vw,28px);font-weight:800;color:var(--blue);margin-bottom:14px}
 #more:not([hidden]){animation:rise .4s ease both}
+.gen{border-top:1px solid var(--line)}
+.teaser{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center}
+.teaser .tsub{font-size:20px;margin:10px 0 24px}
+.btn.big{min-height:56px;padding:12px 34px;font-size:19px}
+#thumb{width:220px;height:auto;border-radius:14px;box-shadow:0 14px 34px rgba(4,46,95,.22);transform:rotate(-4deg)}
+#genBody:not([hidden]){margin-top:40px;padding-top:36px;border-top:1px solid var(--line)}
+@media(max-width:600px){.teaser{grid-template-columns:minmax(0,1fr)}#thumb{width:160px;justify-self:center}}
 footer .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between}
 footer img{width:220px;height:auto;display:block}
 .closing{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;margin-bottom:48px}
@@ -204,9 +189,8 @@ footer img{width:220px;height:auto;display:block}
   <svg class="qp" viewBox="0 0 150 110" aria-hidden="true"><path d="M0 90 V20 A70 70 0 0 1 70 90Z" fill="#16c3ea"/><path d="M76 90 A62 62 0 0 1 138 28 V90Z" fill="#f04e2d"/><rect x="0" y="96" width="150" height="14" fill="#8dc63f"/></svg>
 </header>
 
-<section class="band tiles"><div class="wrap"><div class="tgrid"><button type="button" class="tile lt" data-open="intro" aria-expanded="false" aria-controls="intro"><svg class="ti" viewBox="0 0 96 96" aria-hidden="true"><path d="M8 80 A40 40 0 0 1 48 40 V80Z" fill="#16c3ea"/><path d="M48 40 A40 40 0 0 1 88 80 H48Z" fill="#f04e2d"/><rect x="0" y="84" width="96" height="10" fill="#8dc63f"/></svg><span class="tn">על המהלך</span><span class="tt">נפגשים. מתחברים. ממלאים מצברים.</span><span class="chips"><span>דצמבר–ינואר</span><span>מפגשים ופעילויות</span></span><span class="go">לפתיחה</span></button><button type="button" class="tile dk" data-open="invite" aria-expanded="false" aria-controls="invite"><svg class="ti" viewBox="0 0 96 96" aria-hidden="true"><path d="M50 44 V4 A40 40 0 0 1 90 44Z" fill="#16c3ea"/><path d="M46 48 V88 A40 40 0 0 1 6 48Z" fill="#f04e2d"/><rect x="50" y="78" width="46" height="10" fill="#8dc63f"/></svg><span class="tn">הזמנה למפגש</span><span class="tt">מכינים הזמנה מעוצבת בדקה</span><span class="chips"><span>תאריך עברי או לועזי</span><span>הורדה</span><span>ווצאפ</span></span><span class="go">לפתיחה</span></button><button type="button" class="tile dk" data-open="before" aria-expanded="false" aria-controls="before"><svg class="ti" viewBox="0 0 96 96" aria-hidden="true"><path d="M44 18 A30 30 0 0 0 44 78Z" fill="#16c3ea"/><path d="M52 18 A30 30 0 0 1 52 78Z" fill="#f04e2d"/><rect x="0" y="84" width="96" height="10" fill="#8dc63f"/></svg><span class="tn">רגע לפני</span><span class="tt">כך כולם ירגישו בבית</span><span class="chips"><span>ניהול זמנים</span><span>סידור המרחב</span><span>היכרות עם הקהל</span><span>אירוח וכיבוד</span></span><span class="go">לפתיחה</span></button><button type="button" class="tile lt" data-open="flow" aria-expanded="false" aria-controls="flow"><svg class="ti" viewBox="0 0 96 96" aria-hidden="true"><path d="M16 6 H80 A32 32 0 0 1 16 6Z" fill="#16c3ea"/><path d="M16 84 A32 32 0 0 1 80 84Z" fill="#f04e2d"/><rect x="0" y="86" width="96" height="10" fill="#8dc63f"/></svg><span class="tn">מהלך המפגש</span><span class="tt">ערב אחד, שני מסלולים לבחירה</span><span class="chips"><span>מסלול א'</span><span>מסלול ב'</span><span>7 שלבים</span></span><span class="go">לפתיחה</span></button></div></div></section>
 
-<section class="band intro panel" id="intro" hidden><button type="button" class="btn ghost xbtn" data-close>סגירה</button>
+<section class="band intro" id="intro">
   <div class="wrap">
     <h2>על המהלך</h2>
     <div class="story">
@@ -221,10 +205,17 @@ footer img{width:220px;height:auto;display:block}
   </div>
 </section>
 
-<section class="band gen panel" id="invite" hidden><button type="button" class="btn ghost xbtn" data-close>סגירה</button>
-  <div class="wrap" id="genBody">
+<section class="band gen" id="invite">
+  <div class="wrap teaser">
+    <div class="tx">
+      <h2>הזמנה למפגש</h2>
+      <p class="tsub">מכינים הזמנה מעוצבת בדקה, מורידים ושולחים לקהילה.</p>
+      <button type="button" class="btn big" id="opn" aria-expanded="false" aria-controls="genBody">לפתיחת ההזמנה</button>
+    </div>
+    <img id="thumb" alt="דוגמה להזמנה" aria-hidden="true">
+  </div>
+  <div class="wrap" id="genBody" hidden>
     <div>
-      <h2>מכינים הזמנה למפגש</h2>
       <div class="ph sm"><h3>נוסח ההזמנה</h3><p>(הנוסח הסופי ייקבע לאחר בדיקה מול רעות)</p></div>
       <form id="f" autocomplete="off">
         <label class="f"><span>קהילה או יישוב <small>(לא חובה)</small></span><input id="comm" maxlength="40"></label>
@@ -260,7 +251,7 @@ footer img{width:220px;height:auto;display:block}
   </div>
 </section>
 
-<section class="band blue before panel" id="before" hidden><button type="button" class="btn ghost xbtn" data-close>סגירה</button>
+<section class="band blue before" id="before">
   <div class="wrap">
     <h2>רגע לפני: כך כולם ירגישו בבית</h2>
     <p class="lead" style="margin-top:14px;color:#dbe8f5">מפגש טוב מתחיל עוד לפני שהמשתתפים נכנסים לחדר. ההכנה שלכם, גם בפרטים הקטנים, עוזרת לכל אחד ואחת להרגיש שמחכים להם, שהקול שלהם חשוב ושיש להם מקום בשיחה.</p>
@@ -274,7 +265,7 @@ footer img{width:220px;height:auto;display:block}
   <svg class="qp" viewBox="0 0 150 110" aria-hidden="true"><path d="M0 90 V20 A70 70 0 0 1 70 90Z" fill="#16c3ea"/><path d="M76 90 A62 62 0 0 1 138 28 V90Z" fill="#f04e2d"/><rect x="0" y="96" width="150" height="14" fill="#8dc63f"/></svg>
 </section>
 
-<section class="band panel" id="flow" hidden><button type="button" class="btn ghost xbtn" data-close>סגירה</button>
+<section class="band" id="flow">
   <div class="wrap">
     <h2>מהלך המפגש</h2>
     <div class="tracks" role="group" aria-label="בחירת מסלול">
@@ -433,7 +424,7 @@ function render(){
   if(d.rsvp){const cw=x.measureText(cta).width;x.save();x.direction='ltr';x.textAlign='right';x.fillText(d.rsvp,R-32-cw,cy+50);x.restore()}
   // logo bottom-left
   const lg=dark?logoW:logoB;if(lg.complete&&lg.naturalWidth){const lw=300,lh=lw*lg.naturalHeight/lg.naturalWidth;x.drawImage(lg,80,1350-80-lh,lw,lh)}
-  $('out').src=cv.toDataURL('image/png');
+  $('out').src=cv.toDataURL('image/png');$('thumb').src=$('out').src;
   $('gHint').textContent=d.l2?(d0==='h'?`בלוח הלועזי: ${d.l2}`:`בלוח העברי: ${d.l2}`):'';
   // whatsapp
   const msg=waText(d);$('wa').href='https://wa.me/?text='+encodeURIComponent(msg);
@@ -453,15 +444,10 @@ let tm;const later=()=>{clearTimeout(tm);tm=setTimeout(render,120)};
 $('f').addEventListener('input',later);$('f').addEventListener('change',later);
 $('f').addEventListener('submit',e=>e.preventDefault());
 document.querySelectorAll('input[name=dm]').forEach(r=>r.addEventListener('change',()=>{const h=document.querySelector('input[name=dm]:checked').value==='h';$('hWrap').hidden=!h;$('gWrap').hidden=h;syncH(h)}));
-const PANELS=['intro','invite','before','flow'];
-function openP(id,on,scroll){PANELS.forEach(k=>{const v=k===id&&on;$(k).hidden=!v;const t=document.querySelector(`.tile[data-open="${k}"]`);t.setAttribute('aria-expanded',String(v));t.querySelector('.go').textContent=v?'סגירה':'לפתיחה'});
-  if(on&&id==='invite')render();
-  if(on&&scroll)$(id).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
-  if(!on)document.querySelector(`.tile[data-open="${id}"]`).focus()}
-document.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',()=>openP(t.dataset.open,$(t.dataset.open).hidden,true)));
-document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>openP(b.closest('section').id,false)));
-document.querySelectorAll('a[href^="#"]').forEach(l=>{const id=l.getAttribute('href').slice(1);if(PANELS.includes(id))l.addEventListener('click',e=>{e.preventDefault();openP(id,true,true)})});
-if(PANELS.includes(location.hash.slice(1)))openP(location.hash.slice(1),true,true);
+const openGen=on=>{$('genBody').hidden=!on;$('opn').setAttribute('aria-expanded',String(on));$('opn').textContent=on?'סגירת ההזמנה':'לפתיחת ההזמנה';if(on){render();$('genBody').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}};
+$('opn').addEventListener('click',()=>openGen($('genBody').hidden));
+document.querySelectorAll('a[href="#invite"]').forEach(l=>l.addEventListener('click',()=>openGen(true)));
+if(location.hash==='#invite')openGen(true);
 $('moreBtn').addEventListener('click',()=>{const o=$('more').hidden;$('more').hidden=!o;$('moreBtn').setAttribute('aria-expanded',String(o));$('moreBtn').textContent=o?'הצגת פחות':'להמשך קריאה'});
 const st=$('st');
 let dlns=null;
