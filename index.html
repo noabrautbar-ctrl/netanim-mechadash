@@ -406,6 +406,7 @@ function drawHanu(ox,oy,s,lit,fg){
     if(on.has(i)){const r=21,cy=top-6;quarter(cx,cy,r,Math.PI,C.cyan);quarter(cx,cy,r,1.5*Math.PI,C.orange)}});
   x.restore();
 }
+function emptyBox(R,y,w,dark){x.save();x.setLineDash([12,10]);x.lineWidth=3;x.strokeStyle=dark?'rgba(255,255,255,.55)':'rgba(4,46,95,.4)';x.fillStyle=dark?'rgba(255,255,255,.06)':'rgba(22,195,234,.06)';x.beginPath();x.roundRect(R-w,y-48,w,64,14);x.fill();x.stroke();x.restore()}
 function render(){
   const d=data();const dark=d.th==='b';const bg=dark?C.blue:C.white,fg=dark?C.white:C.blue,sub=dark?'#b9d3ea':C.grey;
   x.direction='rtl';x.textAlign='right';x.textBaseline='alphabetic';
@@ -418,15 +419,17 @@ function render(){
   y+=64;x.fillStyle=fg;x.font='700 40px Heebo';x.fillText('מפגש קהילות נפגשות סביב חנוכה',R,y);
   // hanukkiah left
   // details right
-  const rows=[['מתי',d.l1,d.l2],['שעה',d.timeTxt?d.timeTxt:'',''],['איפה',d.place,'']].filter(r=>r[1]);
+  const rows=[['מתי',d.l1,d.l2],['שעה',d.timeTxt?d.timeTxt:'',''],['איפה',d.place,'']];
   let yy=500;const DW=920;
   for(const [lab,v,v2] of rows){x.fillStyle=C.cyan;x.font='700 32px Heebo';x.fillText(lab,R,yy);yy+=58;
+    if(!v){emptyBox(R,yy,lab==='איפה'?620:420,dark);yy+=62;continue}
     x.fillStyle=fg;const sz=fit(v,DW,56,700);x.font=`700 ${sz}px Heebo`;
     if(lab==='שעה'){x.save();x.direction='ltr';x.textAlign='right';x.fillText(v,R,yy);x.restore()}else x.fillText(v,R,yy);
     if(v2){yy+=46;x.fillStyle=sub;const s2=fit(v2,DW,32,500);x.font=`500 ${s2}px Heebo`;x.fillText(v2,R,yy)}
     yy+=62}
   // note
   let ny=Math.max(yy+20,880);
+  if(!d.note)emptyBox(R,ny,920,dark);
   if(d.note){x.font='400 36px Heebo';x.fillStyle=fg;const ls=wrap(d.note,920,3);ls.forEach(l=>{x.fillText(l,R,ny);ny+=50})}
   // CTA bottom-right
   const cta=d.rsvp?'לאישור הגעה: ':'נשמח לראותכם!';
