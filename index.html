@@ -61,7 +61,7 @@ nav a:hover{color:var(--cyan)}
 .ph.sm h3{font-size:17px}
 .intro .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;align-items:start}
 /* generator */
-.gen .wrap.op{display:block}
+.band .wrap.op{display:block}
 .opener{width:100%}
 #genBody:not([hidden]){margin-top:28px;animation:rise .5s ease both}
 .gen .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
@@ -153,6 +153,13 @@ input[type=date],input[type=time]{direction:ltr;text-align:right}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 @media(prefers-reduced-motion:reduce){.st{animation:none}}
 @media(max-width:600px){.st .bd{padding-inline-start:20px}.before .grid{grid-template-columns:minmax(0,1fr)}}
+.band.cl,.band.gen{padding-block:clamp(18px,2.6vw,32px)}
+h2.oh{font:inherit;letter-spacing:0;margin:0;line-height:1.65}
+.secbody:not([hidden]){margin-top:28px;animation:rise .5s ease both}
+.secbody>.ph{max-width:720px}
+.blue .track{border-color:rgba(255,255,255,.25)}
+.blue .track[aria-pressed=true]{background:#0b3c74;border-color:var(--cyan)}
+.track.opener[aria-pressed=true] .go{background:transparent;color:inherit;border:2px solid var(--cyan)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between}
 footer img{width:220px;height:auto;display:block}
 .closing{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;margin-bottom:48px}
@@ -423,6 +430,16 @@ const openGen=(on)=>{$('genBody').hidden=!on;$('opn').setAttribute('aria-expande
 $('opn').addEventListener('click',()=>openGen($('genBody').hidden));
 document.querySelectorAll('a[href="#invite"]').forEach(l=>l.addEventListener('click',()=>openGen(true)));
 if(location.hash==='#invite')openGen(true);
+const SECS=[['intro','על המהלך','הקדמה למהלך כולו','c'],['before','רגע לפני','כמה דברים שכדאי לשים לב אליהם','o'],['flow','מהלך המפגש','בוחרים מסלול, ושלב אחרי שלב','c']];
+const QSVG=c=>c==='o'?'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M48 48 V0 A48 48 0 0 0 0 48Z" fill="#f04e2d"/></svg>':'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M0 48 V0 A48 48 0 0 1 48 48Z" fill="#16c3ea"/></svg>';
+const secOpen={};
+SECS.forEach(([id,tn,tt,c])=>{const sec=$(id);sec.classList.add('cl');const w=sec.querySelector('.wrap');const old=w.querySelector('h2');old.remove();
+  const body=document.createElement('div');body.id=id+'Body';body.className='secbody';body.hidden=true;while(w.firstChild)body.appendChild(w.firstChild);
+  w.classList.add('op');w.innerHTML=`<h2 class="oh"><button type="button" class="track opener" aria-expanded="false" aria-controls="${id}Body">${QSVG(c)}<span class="tn">${tn}</span><span class="tt">${tt}</span><span class="go">לפתיחה</span></button></h2>`;w.appendChild(body);
+  const b=w.querySelector('button');secOpen[id]=on=>{body.hidden=!on;b.setAttribute('aria-expanded',String(on));b.setAttribute('aria-pressed',String(on));b.querySelector('.go').textContent=on?'סגירה':'לפתיחה'};
+  b.addEventListener('click',()=>secOpen[id](body.hidden));
+  document.querySelectorAll(`a[href="#${id}"]`).forEach(l=>l.addEventListener('click',()=>secOpen[id](true)));
+  if(location.hash==='#'+id)secOpen[id](true)});
 const st=$('st');
 let dlns=null;
 $('dl').addEventListener('click',async()=>{
